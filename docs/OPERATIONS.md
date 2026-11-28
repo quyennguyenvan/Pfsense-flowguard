@@ -1,6 +1,6 @@
 # FlowGuard — Operations Guide (All-in-One pfSense Edition)
 
-Last updated: 2026-11-28 (package v0.4.0, ADR-021..025).
+Last updated: 2026-11-28 (package v0.4.1, ADR-021..025).
 
 ---
 

@@ -1,6 +1,6 @@
 # FlowGuard — Staging pfSense Guide (All-in-One Edition)
 
-Last updated: 2026-11-28 (package v0.4.0; tests T1-T25 and the burn-in). Report results in the table of `RELEASE_CHECKLIST.md`.
+Last updated: 2026-11-28 (package v0.4.1; tests T1-T25 and the burn-in). Report results in the table of `RELEASE_CHECKLIST.md`.
 Purpose: verify every pfSense package, `flowguardd` service, SQLite guardrail, widget, and firewall check on a **disposable pfSense CE 2.9.2 VM** before anything touches production (Rules 14 & 15).
 
 **Never run staging scripts on the production firewall.**
@@ -129,8 +129,8 @@ On *Intelligence* press **Download a copy of the database**. Pass: a `.db` file 
 ### T24. 24-hour burn-in and threshold tuning (v0.4.0 tools; you run them)
 With real traffic on the staging box (or a lab client generating a mix of browsing, a large download and a port scan of a lab host): `sh burnin_monitor.sh -d 60 -i 30` first (one hour), then the full `sh burnin_monitor.sh` (24 h) inside `tmux`. Pass: the report says PASS (or PASS with warnings that you accept). Afterwards `php tune_thresholds.php` on the data of at least a week; confirm that your deliberate scan or large upload appears under "would fire now" for the setting you adopt. Keep `report.txt` and `burnin.csv` as evidence.
 
-### T25. Upgrade 0.3.0 -> 0.4.0 keeps blocks and history
-On a staging box running 0.3.0 with two blocked addresses: install 0.4.0 over it (`pfsense_build_pkg.sh install`). Pass: both blocks are still listed on *Blocked* (without expiry), the alias and rules are unchanged, `sqlite3 ... "select value from schema_meta where key='schema_version'"` (or the Status tab) shows 3, the collector restarted by itself and no data was lost. Then block a network (T21) and confirm the old entries are untouched.
+### T25. Upgrade 0.3.0 -> 0.4.1 keeps blocks and history
+On a staging box running 0.3.0 with two blocked addresses: install 0.4.1 over it (`pfsense_build_pkg.sh install`). Pass: both blocks are still listed on *Blocked* (without expiry), the alias and rules are unchanged, `sqlite3 ... "select value from schema_meta where key='schema_version'"` (or the Status tab) shows 3, the collector restarted by itself and no data was lost. Then block a network (T21) and confirm the old entries are untouched.
 
 ### T6. SQLite Disk-Cap & RAM-Disk Safety (Closes G5 / R-40)
 Set `max_db_mb = 10` in *Settings*, replay burst flows, and confirm DB file stays bounded near 10 MB via incremental pruning while hourly/daily aggregates remain intact and WebGUI stays responsive.

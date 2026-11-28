@@ -1,7 +1,7 @@
 # FlowGuard — Dependency and License Register (All-in-One pfSense Edition)
 
 Maintained per master prompt Rule 16 (no undocumented dependencies).
-**FlowGuard itself is licensed Apache-2.0** (decided 2026-11-28; see `LICENSE`, `NOTICE`). Earlier notes on a non-commercial usage context (ADR-013) concern the third-party free tiers listed below, which keep their own terms. Last updated: 2026-11-28 (package v0.4.0, ADR-021..025).
+**FlowGuard itself is licensed Apache-2.0** (decided 2026-11-28; see `LICENSE`, `NOTICE`). Earlier notes on a non-commercial usage context (ADR-013) concern the third-party free tiers listed below, which keep their own terms. Last updated: 2026-11-28 (package v0.4.1, ADR-021..025).
 
 ---
 

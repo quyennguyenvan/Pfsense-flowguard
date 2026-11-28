@@ -219,6 +219,8 @@ t_eq((int)$top[0]['recv'], 28800 + 4700, 'top host received');
 $dst = $rd->topDestinations(0, 10);
 t_ok(count($dst) >= 3, 'top destinations listed');
 t_eq($dst[0]['ip'], '203.0.113.10', 'top destination');
+$lastRaw = $rd->raw()->querySingle("SELECT MAX(last_seen_ms) FROM hourly_flow_aggregates WHERE destination_ip = '203.0.113.10'");
+t_eq((int)$dst[0]['last_ms'], (int)$lastRaw, 'top destination carries its last connect time');
 $hd = $rd->hostDestinations('192.168.10.5', 0, 10);
 t_eq((int)$hd[0]['port'], 443, 'host destination port');
 $dh = $rd->destinationHosts('203.0.113.10', 0, 10);

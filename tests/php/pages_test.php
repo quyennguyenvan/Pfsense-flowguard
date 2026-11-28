@@ -184,6 +184,8 @@ t_ok(strpos($o, 'name="ips[]" value="203.0.113.10" disabled') !== false, 'non-pu
 t_ok(strpos($o, 'Block selected') !== false && strpos($o, 'Look up owner / country of selected') !== false && strpos($o, 'Unblock selected') !== false, 'list offers look-up, block and unblock for the selection');
 t_ok(strpos($o, "onclick=\"return confirm('Block the selected addresses") !== false, 'blocking asks for confirmation in the browser');
 t_ok(strpos($o, 'not a measured location') !== false, 'the country caveat is shown');
+t_ok(strpos($o, '>Last connect</th>') !== false, 'destinations list has a Last connect column');
+t_ok(preg_match('#<td>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} [^<]+</td>#', $o) === 1, 'Last connect cell shows a date, time and zone');
 no_raw_markup($o, 'destinations with registry data');
 t_ok(strpos($o, '&lt;img src=x onerror=alert(1)&gt;') !== false, 'hostile organisation name is escaped');
 

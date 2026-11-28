@@ -1,10 +1,10 @@
 # FlowGuard — Installation Guide (All-in-One pfSense Edition)
 
-Last updated: 2026-11-28 (package v0.4.0). Companion documents: [ROLLBACK.md](ROLLBACK.md), [OPERATIONS.md](OPERATIONS.md), [STAGING_PFSENSE.md](STAGING_PFSENSE.md).
+Last updated: 2026-11-28 (package v0.4.1). Companion documents: [ROLLBACK.md](ROLLBACK.md), [OPERATIONS.md](OPERATIONS.md), [STAGING_PFSENSE.md](STAGING_PFSENSE.md).
 
 ## 1. Read this first — what is and is not proven
 
-FlowGuard v0.4.0 runs **entirely on the pfSense box**: Netgate's `softflowd` exports flows to `127.0.0.1:2055`, the PHP daemon `flowguardd` stores them in SQLite (`/var/db/flowguard/flowguard.db`), and the pages and widget live inside the pfSense WebGUI. There is no other server, no Docker, no token and no remote API.
+FlowGuard v0.4.1 runs **entirely on the pfSense box**: Netgate's `softflowd` exports flows to `127.0.0.1:2055`, the PHP daemon `flowguardd` stores them in SQLite (`/var/db/flowguard/flowguard.db`), and the pages and widget live inside the pfSense WebGUI. There is no other server, no Docker, no token and no remote API.
 
 | Proven offline (Docker `php:8.3-cli`, no network, about 1,400 automated checks) | NOT proven — has never run on a real pfSense |
 |---|---|
@@ -65,12 +65,12 @@ FlowGuard only reads these settings; it warns you on its Status page if they do 
 On your Mac:
 ```sh
 scripts/staging/make_bundle.sh
-shasum -a 256 dist/flowguard-staging-0.4.0.tar.gz
-scp dist/flowguard-staging-0.4.0.tar.gz admin@<pfsense-ip>:/tmp/
+shasum -a 256 dist/flowguard-staging-0.4.1.tar.gz
+scp dist/flowguard-staging-0.4.1.tar.gz admin@<pfsense-ip>:/tmp/
 ```
 On the pfSense shell (option `8`; it is tcsh, so wrap redirects in `sh -c`):
 ```sh
-mv /tmp/flowguard-staging-0.4.0.tar.gz /root/ && cd /root && tar xzf flowguard-staging-0.4.0.tar.gz && cd flowguard-staging
+mv /tmp/flowguard-staging-0.4.1.tar.gz /root/ && cd /root && tar xzf flowguard-staging-0.4.1.tar.gz && cd flowguard-staging
 sh -c 'pkg check -sa > /root/flowguard-staging/pkgcheck-before.txt 2>&1'
 ./pfsense_snapshot.sh take before
 ./pfsense_build_pkg.sh install ./pfSense-pkg-flowguard

@@ -1,6 +1,6 @@
 # FlowGuard — Security Architecture (All-in-One pfSense Edition)
 
-Status: **Revision 2.0**, as built through **v0.4.0** (updated 2026-11-28; ADR-021..025). Sections 8 and 9 describe what is actually implemented and tested; sections 1-7 are the original design and still the reference for anything not covered there.
+Status: **Revision 2.0**, as built through **v0.4.1** (updated 2026-11-28; ADR-021..025). Sections 8 and 9 describe what is actually implemented and tested; sections 1-7 are the original design and still the reference for anything not covered there.
 Each control has a stable ID referenced by automated PHP unit/security tests in `tests/php/`.
 
 ---

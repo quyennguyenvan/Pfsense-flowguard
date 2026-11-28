@@ -1,6 +1,6 @@
 # FlowGuard — Release Checklist
 
-Last updated: 2026-11-28 (for v0.4.0). A release is **not** "the tests are green". The offline tests prove the logic; only a real pfSense proves the package. Nothing below is done by `build_release.sh`: it builds a *release candidate* and refuses to build if the offline checks fail. The staging evidence and the sign-off are yours.
+Last updated: 2026-11-28 (for v0.4.1). A release is **not** "the tests are green". The offline tests prove the logic; only a real pfSense proves the package. Nothing below is done by `build_release.sh`: it builds a *release candidate* and refuses to build if the offline checks fail. The staging evidence and the sign-off are yours.
 
 Rules this checklist enforces: Rule 14/15 (staging first, never test on production), Rule 17/18 (official sources), honest labelling of what was not verified.
 
@@ -28,7 +28,7 @@ Mark each row with date, result and where the evidence is. A row that is not PAS
 | T4, T12 | flows arrive; interface-index attribution on multi-WAN | | | |
 | T5 | widget, CSRF, privileges | | | |
 | T6 | disk cap | | | |
-| T7, T25 | upgrade (0.3.0 to 0.4.0), uninstall, revert | | | |
+| T7, T25 | upgrade (0.3.0 to 0.4.1), uninstall, revert | | | |
 | T13, T14 | host names, service integration, reboot | | | |
 | T15 | block / unblock on real pf (alias, rules, states, reboot, Emergency Disable, privilege) | | | |
 | T16 | RDAP from the firewall | | | |

@@ -5,7 +5,7 @@ native pfSense package. Netgate's `softflowd` exports flows to the local collect
 stores conversations in a SQLite database on the box and shows them in the pfSense web interface.
 There is no external server.
 
-> **Status: pre-release (v0.4.0).** The logic is covered by about 1,400 automated offline checks
+> **Status: pre-release (v0.4.1).** The logic is covered by about 1,400 automated offline checks
 > (PHP 8.3, no network). The package has been installed on a pfSense CE 2.9.2 firewall by its
 > maintainer. The full on-device test matrix in [docs/STAGING_PFSENSE.md](docs/STAGING_PFSENSE.md) and the
 > 24-hour burn-in in [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) are not yet complete.

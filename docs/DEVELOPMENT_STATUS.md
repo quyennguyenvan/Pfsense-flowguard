@@ -1,6 +1,6 @@
 # FlowGuard — Development Status
 
-Maintained per master prompt Rule 9. Last updated: **2026-11-28 (Revision 2.3 — v0.4.0: all planned features implemented offline; verification on a real pfSense is the remaining work)**.
+Maintained per master prompt Rule 9. Last updated: **2026-11-28 (Revision 2.4 — v0.4.1: display times follow the firewall's timezone, version bump; the features are those of v0.4.0; verification on a real pfSense is the remaining work)**.
 
 ## Architecture (ADR-021..023)
 softflowd (Netgate) → UDP `127.0.0.1:2055` → `flowguardd` (PHP CLI, `nice +10`, 128 MB) → SQLite WAL `/var/db/flowguard/flowguard.db` → native pfSense pages and dashboard widget. No external server.
@@ -20,7 +20,7 @@ softflowd (Netgate) → UDP `127.0.0.1:2055` → `flowguardd` (PHP CLI, `nice +1
 | 9 | 24 h burn-in | **Tools delivered, run NOT done** | `burnin_monitor.sh` + `burnin_report.php` (85 tool checks on synthetic data). The real 24 h run on a staging pfSense is the administrator's (T24) |
 | 10 | Release | **Tooling and checklist delivered, release NOT done** | `scripts/release/build_release.sh`, `docs/RELEASE_CHECKLIST.md`; sign-off needs the staging evidence and the licence decision (TASK-P3-05) |
 
-Test totals (v0.4.0): engine 272, storage 106, glue 91, intelligence 99, reputation 125, firewall 187, daemon 61, pages 379, tools 85, live daemon 15 (1420 checks, PHP 8.3). Run: `scripts/pkg_test.sh`. The tests were also mutation-checked once (disabling the public-address safeguard makes them fail).
+Test totals (v0.4.1): engine 272, storage 107, glue 91, intelligence 99, reputation 125, firewall 187, daemon 61, pages 382, tools 85, live daemon 15 (1424 checks, PHP 8.3). Run: `scripts/pkg_test.sh`. The tests were also mutation-checked once (disabling the public-address safeguard makes them fail).
 
 ## Bugs found by the tests this round (fixed)
 - (v0.4.0) Tests of the new pages flagged an over-strict assertion only (a preview leaves the config unchanged; the alias exists but is empty): the test was wrong, not the code. Other fixes while building v0.4.0: a remote text cleaner glued words together when removing control characters; a corrupt GeoIP file raised a PHP warning instead of a clean error; `resolver.inc`'s existing `proc_open` use had to be added to the static allowlist (array form, asserted). An upgrade test from a 0.3.0-shaped database (blocks kept, schema 3) was added.
@@ -38,7 +38,7 @@ PHP `sqlite3` / `pcntl` availability (T1); `daemon(8)` flags, `<service>` status
 ## Repository map
 | Path | Role |
 |---|---|
-| `pfsense-package/pfSense-pkg-flowguard/` | **The product** (v0.4.0) |
+| `pfsense-package/pfSense-pkg-flowguard/` | **The product** (v0.4.1) |
 | `tests/php/`, `scripts/pkg_test.sh` | Offline suite (Docker, no network) |
 | `scripts/staging/` | Bundle, build, snapshot/diff helpers, burn-in monitor/report, threshold tuning (run on pfSense) |
 | `scripts/release/build_release.sh`, `docs/RELEASE_CHECKLIST.md` | Release candidate build and sign-off (run on the workstation) |

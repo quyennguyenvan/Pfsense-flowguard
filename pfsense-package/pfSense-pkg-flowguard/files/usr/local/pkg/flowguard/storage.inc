@@ -960,7 +960,7 @@ final class FlowGuardStore {
 	public function topDestinations($sinceSec, $limit) {
 		$since = $sinceSec - ($sinceSec % 3600);
 		return $this->all("SELECT a.destination_ip AS ip, SUM(a.sum_bytes_sent) AS sent, SUM(a.sum_bytes_received) AS recv,
-			SUM(a.flow_count) AS flows, COUNT(DISTINCT a.source_ip) AS hosts,
+			SUM(a.flow_count) AS flows, COUNT(DISTINCT a.source_ip) AS hosts, MAX(a.last_seen_ms) AS last_ms,
 			(SELECT reverse_dns FROM destination_intelligence i WHERE i.ip = a.destination_ip AND i.provider = 'rdns' AND i.status = 'ok') AS rdns
 			FROM hourly_flow_aggregates a WHERE a.hour_ts >= :s GROUP BY a.destination_ip
 			ORDER BY SUM(a.sum_bytes_sent) + SUM(a.sum_bytes_received) DESC LIMIT :lim",
