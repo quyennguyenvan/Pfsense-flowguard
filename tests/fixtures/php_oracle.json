@@ -1,0 +1,999 @@
+{
+ "addresses": [
+  {
+   "canonical": "8.8.8.8",
+   "class": "public",
+   "text": "8.8.8.8"
+  },
+  {
+   "canonical": "1.1.1.1",
+   "class": "public",
+   "text": "1.1.1.1"
+  },
+  {
+   "canonical": "203.0.113.10",
+   "class": "documentation",
+   "text": "203.0.113.10"
+  },
+  {
+   "canonical": "198.51.100.7",
+   "class": "documentation",
+   "text": "198.51.100.7"
+  },
+  {
+   "canonical": "192.0.2.99",
+   "class": "documentation",
+   "text": "192.0.2.99"
+  },
+  {
+   "canonical": "10.0.0.1",
+   "class": "private",
+   "text": "10.0.0.1"
+  },
+  {
+   "canonical": "10.255.255.255",
+   "class": "private",
+   "text": "10.255.255.255"
+  },
+  {
+   "canonical": "172.16.0.1",
+   "class": "private",
+   "text": "172.16.0.1"
+  },
+  {
+   "canonical": "172.31.255.255",
+   "class": "private",
+   "text": "172.31.255.255"
+  },
+  {
+   "canonical": "172.32.0.1",
+   "class": "public",
+   "text": "172.32.0.1"
+  },
+  {
+   "canonical": "192.168.1.1",
+   "class": "private",
+   "text": "192.168.1.1"
+  },
+  {
+   "canonical": "192.168.10.5",
+   "class": "private",
+   "text": "192.168.10.5"
+  },
+  {
+   "canonical": "127.0.0.1",
+   "class": "loopback",
+   "text": "127.0.0.1"
+  },
+  {
+   "canonical": "127.255.255.254",
+   "class": "loopback",
+   "text": "127.255.255.254"
+  },
+  {
+   "canonical": "169.254.1.1",
+   "class": "link_local",
+   "text": "169.254.1.1"
+  },
+  {
+   "canonical": "100.64.0.1",
+   "class": "cgnat",
+   "text": "100.64.0.1"
+  },
+  {
+   "canonical": "100.127.255.255",
+   "class": "cgnat",
+   "text": "100.127.255.255"
+  },
+  {
+   "canonical": "100.128.0.1",
+   "class": "public",
+   "text": "100.128.0.1"
+  },
+  {
+   "canonical": "100.100.0.216",
+   "class": "cgnat",
+   "text": "100.100.0.216"
+  },
+  {
+   "canonical": "100.77.211.57",
+   "class": "cgnat",
+   "text": "100.77.211.57"
+  },
+  {
+   "canonical": "224.0.0.1",
+   "class": "multicast",
+   "text": "224.0.0.1"
+  },
+  {
+   "canonical": "239.255.255.250",
+   "class": "multicast",
+   "text": "239.255.255.250"
+  },
+  {
+   "canonical": "255.255.255.255",
+   "class": "reserved",
+   "text": "255.255.255.255"
+  },
+  {
+   "canonical": "0.0.0.0",
+   "class": "unspecified",
+   "text": "0.0.0.0"
+  },
+  {
+   "canonical": "0.1.2.3",
+   "class": "reserved",
+   "text": "0.1.2.3"
+  },
+  {
+   "canonical": "240.0.0.1",
+   "class": "reserved",
+   "text": "240.0.0.1"
+  },
+  {
+   "canonical": "198.18.0.1",
+   "class": "reserved",
+   "text": "198.18.0.1"
+  },
+  {
+   "canonical": "198.19.255.255",
+   "class": "reserved",
+   "text": "198.19.255.255"
+  },
+  {
+   "canonical": "192.0.0.1",
+   "class": "reserved",
+   "text": "192.0.0.1"
+  },
+  {
+   "canonical": "192.88.99.1",
+   "class": "reserved",
+   "text": "192.88.99.1"
+  },
+  {
+   "canonical": "1.0.0.0",
+   "class": "public",
+   "text": "1.0.0.0"
+  },
+  {
+   "canonical": "9.255.255.255",
+   "class": "public",
+   "text": "9.255.255.255"
+  },
+  {
+   "canonical": "11.0.0.0",
+   "class": "public",
+   "text": "11.0.0.0"
+  },
+  {
+   "canonical": "223.255.255.255",
+   "class": "public",
+   "text": "223.255.255.255"
+  },
+  {
+   "canonical": "::",
+   "class": "unspecified",
+   "text": "::"
+  },
+  {
+   "canonical": "::1",
+   "class": "loopback",
+   "text": "::1"
+  },
+  {
+   "canonical": "fe80::1",
+   "class": "link_local",
+   "text": "fe80::1"
+  },
+  {
+   "canonical": "fc00::1",
+   "class": "private",
+   "text": "fc00::1"
+  },
+  {
+   "canonical": "fd12:3456::1",
+   "class": "private",
+   "text": "fd12:3456::1"
+  },
+  {
+   "canonical": "ff02::1",
+   "class": "multicast",
+   "text": "ff02::1"
+  },
+  {
+   "canonical": "2001:db8::1",
+   "class": "documentation",
+   "text": "2001:db8::1"
+  },
+  {
+   "canonical": "2001:4860:4860::8888",
+   "class": "public",
+   "text": "2001:4860:4860::8888"
+  },
+  {
+   "canonical": "2606:4700:4700::1111",
+   "class": "public",
+   "text": "2606:4700:4700::1111"
+  },
+  {
+   "canonical": "2002::1",
+   "class": "reserved",
+   "text": "2002::1"
+  },
+  {
+   "canonical": "64:ff9b::102:304",
+   "class": "reserved",
+   "text": "64:ff9b::1.2.3.4"
+  },
+  {
+   "canonical": "8.8.8.8",
+   "class": "public",
+   "text": "::ffff:8.8.8.8"
+  },
+  {
+   "canonical": "10.0.0.1",
+   "class": "private",
+   "text": "::ffff:10.0.0.1"
+  },
+  {
+   "canonical": "100.64.0.1",
+   "class": "cgnat",
+   "text": "::ffff:100.64.0.1"
+  },
+  {
+   "canonical": "2a00:1450:4001::1",
+   "class": "public",
+   "text": "2a00:1450:4001::1"
+  },
+  {
+   "canonical": "2620:fe::fe",
+   "class": "public",
+   "text": "2620:fe::fe"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": ""
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": " 1.2.3.4"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1.2.3.4 "
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "01.2.3.4"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1.2.3"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1.2.3.4.5"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "256.1.1.1"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1.2.3.4/24"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "[::1]"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "fe80::1%eth0"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1.2.3.4:80"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "abc"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "::g"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1::2::3"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "0x7f.0.0.1"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "1.2.3.4\n"
+  },
+  {
+   "canonical": null,
+   "class": null,
+   "text": "\u0661.\u0662.\u0663.\u0664"
+  }
+ ],
+ "decoded": {
+  "ipfix_000.bin": [
+   {
+    "bytes": 450,
+    "dst_ip": "198.51.100.7",
+    "dst_port": 53,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 5,
+    "protocol": 17,
+    "src_ip": "192.168.10.6",
+    "src_port": 53000,
+    "tcp_flags": 0,
+    "time_approx": true
+   },
+   {
+    "bytes": 76,
+    "dst_ip": "192.168.10.7",
+    "dst_port": 41000,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 1,
+    "protocol": 17,
+    "src_ip": "192.0.2.99",
+    "src_port": 123,
+    "tcp_flags": 0,
+    "time_approx": true
+   },
+   {
+    "bytes": 76,
+    "dst_ip": "192.0.2.99",
+    "dst_port": 123,
+    "end_reason": 1,
+    "exporter_direction": 1,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 1,
+    "protocol": 17,
+    "src_ip": "192.168.10.7",
+    "src_port": 41000,
+    "tcp_flags": 0,
+    "time_approx": true
+   },
+   {
+    "bytes": 2445,
+    "dst_ip": "203.0.113.10",
+    "dst_port": 443,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 10,
+    "protocol": 6,
+    "src_ip": "192.168.10.5",
+    "src_port": 50001,
+    "tcp_flags": 16,
+    "time_approx": true
+   },
+   {
+    "bytes": 28800,
+    "dst_ip": "192.168.10.5",
+    "dst_port": 50001,
+    "end_reason": 1,
+    "exporter_direction": 1,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 20,
+    "protocol": 6,
+    "src_ip": "203.0.113.10",
+    "src_port": 443,
+    "tcp_flags": 16,
+    "time_approx": true
+   },
+   {
+    "bytes": 2700,
+    "dst_ip": "203.0.113.10",
+    "dst_port": 443,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 5,
+    "protocol": 6,
+    "src_ip": "192.168.10.5",
+    "src_port": 50002,
+    "tcp_flags": 16,
+    "time_approx": true
+   },
+   {
+    "bytes": 4700,
+    "dst_ip": "192.168.10.5",
+    "dst_port": 50002,
+    "end_reason": 1,
+    "exporter_direction": 1,
+    "first_ms": 1795779960000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779960000,
+    "output_if": 0,
+    "packets": 5,
+    "protocol": 6,
+    "src_ip": "203.0.113.10",
+    "src_port": 443,
+    "tcp_flags": 16,
+    "time_approx": true
+   }
+  ],
+  "ipfix_000.bin.stats": {
+   "datagrams": 1,
+   "errors": 0,
+   "options_records": 1,
+   "records": 7,
+   "skipped_incomplete_record": 0,
+   "skipped_no_template": 0,
+   "templates_learned": 5
+  },
+  "v9_000.bin": [
+   {
+    "bytes": 450,
+    "dst_ip": "198.51.100.7",
+    "dst_port": 53,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 5,
+    "protocol": 17,
+    "src_ip": "192.168.10.6",
+    "src_port": 53000,
+    "tcp_flags": 0,
+    "time_approx": true
+   },
+   {
+    "bytes": 76,
+    "dst_ip": "192.168.10.7",
+    "dst_port": 41000,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 1,
+    "protocol": 17,
+    "src_ip": "192.0.2.99",
+    "src_port": 123,
+    "tcp_flags": 0,
+    "time_approx": true
+   },
+   {
+    "bytes": 76,
+    "dst_ip": "192.0.2.99",
+    "dst_port": 123,
+    "end_reason": 1,
+    "exporter_direction": 1,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 1,
+    "protocol": 17,
+    "src_ip": "192.168.10.7",
+    "src_port": 41000,
+    "tcp_flags": 0,
+    "time_approx": true
+   },
+   {
+    "bytes": 2445,
+    "dst_ip": "203.0.113.10",
+    "dst_port": 443,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 10,
+    "protocol": 6,
+    "src_ip": "192.168.10.5",
+    "src_port": 50001,
+    "tcp_flags": 16,
+    "time_approx": true
+   },
+   {
+    "bytes": 28800,
+    "dst_ip": "192.168.10.5",
+    "dst_port": 50001,
+    "end_reason": 1,
+    "exporter_direction": 1,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 20,
+    "protocol": 6,
+    "src_ip": "203.0.113.10",
+    "src_port": 443,
+    "tcp_flags": 16,
+    "time_approx": true
+   },
+   {
+    "bytes": 2700,
+    "dst_ip": "203.0.113.10",
+    "dst_port": 443,
+    "end_reason": 1,
+    "exporter_direction": 0,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 5,
+    "protocol": 6,
+    "src_ip": "192.168.10.5",
+    "src_port": 50002,
+    "tcp_flags": 16,
+    "time_approx": true
+   },
+   {
+    "bytes": 4700,
+    "dst_ip": "192.168.10.5",
+    "dst_port": 50002,
+    "end_reason": 1,
+    "exporter_direction": 1,
+    "first_ms": 1795779953000,
+    "icmp_type_code": null,
+    "input_if": 0,
+    "ip_version": 4,
+    "last_ms": 1795779953000,
+    "output_if": 0,
+    "packets": 5,
+    "protocol": 6,
+    "src_ip": "203.0.113.10",
+    "src_port": 443,
+    "tcp_flags": 16,
+    "time_approx": true
+   }
+  ],
+  "v9_000.bin.stats": {
+   "datagrams": 1,
+   "errors": 0,
+   "options_records": 1,
+   "records": 7,
+   "skipped_incomplete_record": 0,
+   "skipped_no_template": 0,
+   "templates_learned": 5
+  }
+ },
+ "pipelines": {
+  "ipfix_lan": {
+   "accepted": 7,
+   "counters": {
+    "datagrams": 1,
+    "legs": 7
+   },
+   "paired": 3,
+   "rows": [
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 4700,
+     "bytes_sent": 2700,
+     "destination_ip": "203.0.113.10",
+     "destination_port": 443,
+     "direction": "outbound",
+     "event_id": "03571fc6-c96a-5deb-9b75-e9b21383d776",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779960000,
+     "flow_start_ms": 1795779960000,
+     "interface": "LAN",
+     "packets_received": 5,
+     "packets_sent": 5,
+     "pairing_status": "paired",
+     "protocol": 6,
+     "role": "lan",
+     "source_ip": "192.168.10.5",
+     "source_port": 50002,
+     "tcp_flags": 16,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 76,
+     "bytes_sent": 76,
+     "destination_ip": "192.0.2.99",
+     "destination_port": 123,
+     "direction": "outbound",
+     "event_id": "66023c7a-20e3-5fc0-8ce7-908363661584",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779960000,
+     "flow_start_ms": 1795779960000,
+     "interface": "LAN",
+     "packets_received": 1,
+     "packets_sent": 1,
+     "pairing_status": "paired",
+     "protocol": 17,
+     "role": "lan",
+     "source_ip": "192.168.10.7",
+     "source_port": 41000,
+     "tcp_flags": 0,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 28800,
+     "bytes_sent": 2445,
+     "destination_ip": "203.0.113.10",
+     "destination_port": 443,
+     "direction": "outbound",
+     "event_id": "c321111c-1462-5973-b0b5-0a34750eeb22",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779960000,
+     "flow_start_ms": 1795779960000,
+     "interface": "LAN",
+     "packets_received": 20,
+     "packets_sent": 10,
+     "pairing_status": "paired",
+     "protocol": 6,
+     "role": "lan",
+     "source_ip": "192.168.10.5",
+     "source_port": 50001,
+     "tcp_flags": 16,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 450,
+     "destination_ip": "198.51.100.7",
+     "destination_port": 53,
+     "direction": "outbound",
+     "event_id": "fef5c43b-4c79-5703-b359-23ac19dd700d",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779960000,
+     "flow_start_ms": 1795779960000,
+     "interface": "LAN",
+     "packets_received": 0,
+     "packets_sent": 5,
+     "pairing_status": "single_direction",
+     "protocol": 17,
+     "role": "lan",
+     "source_ip": "192.168.10.6",
+     "source_port": 53000,
+     "tcp_flags": 0,
+     "time_approx": true
+    }
+   ],
+   "single": 1
+  },
+  "v9_lan": {
+   "accepted": 7,
+   "counters": {
+    "datagrams": 1,
+    "legs": 7
+   },
+   "paired": 3,
+   "rows": [
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 76,
+     "bytes_sent": 76,
+     "destination_ip": "192.0.2.99",
+     "destination_port": 123,
+     "direction": "outbound",
+     "event_id": "059c3cc0-70dd-5764-9a9a-e70b81bbccb7",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "LAN",
+     "packets_received": 1,
+     "packets_sent": 1,
+     "pairing_status": "paired",
+     "protocol": 17,
+     "role": "lan",
+     "source_ip": "192.168.10.7",
+     "source_port": 41000,
+     "tcp_flags": 0,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 450,
+     "destination_ip": "198.51.100.7",
+     "destination_port": 53,
+     "direction": "outbound",
+     "event_id": "327f4115-5349-5192-9bcb-ea3e943adbf2",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "LAN",
+     "packets_received": 0,
+     "packets_sent": 5,
+     "pairing_status": "single_direction",
+     "protocol": 17,
+     "role": "lan",
+     "source_ip": "192.168.10.6",
+     "source_port": 53000,
+     "tcp_flags": 0,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 28800,
+     "bytes_sent": 2445,
+     "destination_ip": "203.0.113.10",
+     "destination_port": 443,
+     "direction": "outbound",
+     "event_id": "6c393b1b-66c6-5d91-9cd0-b63181355f11",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "LAN",
+     "packets_received": 20,
+     "packets_sent": 10,
+     "pairing_status": "paired",
+     "protocol": 6,
+     "role": "lan",
+     "source_ip": "192.168.10.5",
+     "source_port": 50001,
+     "tcp_flags": 16,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 4700,
+     "bytes_sent": 2700,
+     "destination_ip": "203.0.113.10",
+     "destination_port": 443,
+     "direction": "outbound",
+     "event_id": "ad19fa76-c3c3-50ae-a29c-59451a3ce5fb",
+     "exporter_id": "lan",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "LAN",
+     "packets_received": 5,
+     "packets_sent": 5,
+     "pairing_status": "paired",
+     "protocol": 6,
+     "role": "lan",
+     "source_ip": "192.168.10.5",
+     "source_port": 50002,
+     "tcp_flags": 16,
+     "time_approx": true
+    }
+   ],
+   "single": 1
+  },
+  "v9_wan_other": {
+   "accepted": 7,
+   "counters": {
+    "datagrams": 1,
+    "legs": 7
+   },
+   "paired": 0,
+   "rows": [
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 2445,
+     "destination_ip": "203.0.113.10",
+     "destination_port": 443,
+     "direction": "other",
+     "event_id": "068df1da-c160-5c7f-9da7-bda3f034167b",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 10,
+     "pairing_status": "single_direction",
+     "protocol": 6,
+     "role": "wan",
+     "source_ip": "192.168.10.5",
+     "source_port": 50001,
+     "tcp_flags": 16,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 2700,
+     "destination_ip": "203.0.113.10",
+     "destination_port": 443,
+     "direction": "other",
+     "event_id": "3b214cae-5f25-5d80-a3c4-5d4baf929437",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 5,
+     "pairing_status": "single_direction",
+     "protocol": 6,
+     "role": "wan",
+     "source_ip": "192.168.10.5",
+     "source_port": 50002,
+     "tcp_flags": 16,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 76,
+     "destination_ip": "192.168.10.7",
+     "destination_port": 41000,
+     "direction": "other",
+     "event_id": "3f98f0e2-3115-5cc6-a9b5-e4a3d846c7dc",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 1,
+     "pairing_status": "single_direction",
+     "protocol": 17,
+     "role": "wan",
+     "source_ip": "192.0.2.99",
+     "source_port": 123,
+     "tcp_flags": 0,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 450,
+     "destination_ip": "198.51.100.7",
+     "destination_port": 53,
+     "direction": "other",
+     "event_id": "521dc9fd-751b-553e-9ed1-d21deb4b39d7",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 5,
+     "pairing_status": "single_direction",
+     "protocol": 17,
+     "role": "wan",
+     "source_ip": "192.168.10.6",
+     "source_port": 53000,
+     "tcp_flags": 0,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 76,
+     "destination_ip": "192.0.2.99",
+     "destination_port": 123,
+     "direction": "other",
+     "event_id": "68fd5c7c-e5ee-5ea2-94b3-76672fdcff4e",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 1,
+     "pairing_status": "single_direction",
+     "protocol": 17,
+     "role": "wan",
+     "source_ip": "192.168.10.7",
+     "source_port": 41000,
+     "tcp_flags": 0,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 28800,
+     "destination_ip": "192.168.10.5",
+     "destination_port": 50001,
+     "direction": "other",
+     "event_id": "cc247f11-78ac-5972-a483-a4bcb02d0fcb",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 20,
+     "pairing_status": "single_direction",
+     "protocol": 6,
+     "role": "wan",
+     "source_ip": "203.0.113.10",
+     "source_port": 443,
+     "tcp_flags": 16,
+     "time_approx": true
+    },
+    {
+     "application_protocol": "Unknown",
+     "bytes_received": 0,
+     "bytes_sent": 4700,
+     "destination_ip": "192.168.10.5",
+     "destination_port": 50002,
+     "direction": "other",
+     "event_id": "fb4f292e-8504-5d31-a1c7-c80e3b789da2",
+     "exporter_id": "wan_fpt",
+     "flow_end_ms": 1795779953000,
+     "flow_start_ms": 1795779953000,
+     "interface": "WAN_FPT",
+     "packets_received": 0,
+     "packets_sent": 5,
+     "pairing_status": "single_direction",
+     "protocol": 6,
+     "role": "wan",
+     "source_ip": "203.0.113.10",
+     "source_port": 443,
+     "tcp_flags": 16,
+     "time_approx": true
+    }
+   ],
+   "single": 7
+  }
+ },
+ "replay": {
+  "duplicate_legs": 7,
+  "first": 7,
+  "second": 0
+ }
+}

@@ -1,0 +1,38 @@
+libexec/flowguard_job.php
+libexec/flowguardd.php
+pkg/flowguard.inc
+pkg/flowguard.xml
+pkg/flowguard/blocklist.inc
+pkg/flowguard/daemon.inc
+pkg/flowguard/detection.inc
+pkg/flowguard/engine.inc
+pkg/flowguard/geoip.inc
+pkg/flowguard/intelligence.inc
+pkg/flowguard/jobs.inc
+pkg/flowguard/netaddr.inc
+pkg/flowguard/netguard.inc
+pkg/flowguard/netflow_decoder.inc
+pkg/flowguard/page.inc
+pkg/flowguard/reputation.inc
+pkg/flowguard/resolver.inc
+pkg/flowguard/settings.inc
+pkg/flowguard/storage.inc
+pkg/flowguard/ui.inc
+www/packages/flowguard/alerts.php
+www/packages/flowguard/audit.php
+www/packages/flowguard/blocked.php
+www/packages/flowguard/dashboard.php
+www/packages/flowguard/destinations.php
+www/packages/flowguard/flows.php
+www/packages/flowguard/hosts.php
+www/packages/flowguard/index.php
+www/packages/flowguard/intel.php
+www/packages/flowguard/status.php
+www/widgets/include/flowguard.inc
+www/widgets/widgets/flowguard.widget.php
+/etc/inc/priv/flowguard.priv.inc
+%%DATADIR%%/info.xml
+@dir www/packages/flowguard
+@dir pkg/flowguard
+@dir /etc/inc/priv
+@dir /etc/inc

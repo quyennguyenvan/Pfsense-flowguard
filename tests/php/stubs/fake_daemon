@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fake daemon(8) for the offline tests: like the real one it runs the command detached and returns at once.
+#   fake_daemon -cf /usr/local/bin/php -f SCRIPT -- JOB
+[ "$1" = "-cf" ] && shift
+php="$1"; shift
+"$php" -d auto_prepend_file="$(dirname "$0")/job_prepend.php" -d display_errors=stderr "$@" </dev/null >/dev/null 2>>/tmp/fg_fake_daemon.err &
+exit 0

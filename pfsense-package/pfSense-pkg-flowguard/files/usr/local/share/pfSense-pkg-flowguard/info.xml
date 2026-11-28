@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<pfsensepkgs>
+	<package>
+		<name>flowguard</name>
+		<descr><![CDATA[FlowGuard: all-in-one network flow analytics (collector, storage and pages run on this firewall). The collector never changes the firewall; only the Block buttons (if you use them) add an alias and two floating rules.]]></descr>
+		<version>%%PKGVERSION%%</version>
+		<configurationfile>flowguard.xml</configurationfile>
+	</package>
+</pfsensepkgs>

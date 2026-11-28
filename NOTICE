@@ -1,0 +1,19 @@
+FlowGuard
+Copyright 2026 The FlowGuard contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party data and services
+-----------------------------
+IP country look-up (optional, administrator-initiated download):
+  IP Geolocation by DB-IP (https://db-ip.com), DB-IP Lite "IP to Country" database,
+  licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+  The database is not included in this repository or in the package; FlowGuard
+  downloads it only when an administrator asks for it.
+
+Reputation look-up (optional, administrator-initiated, requires the user's own API key):
+  AbuseIPDB (https://www.abuseipdb.com) API v2. Its terms apply to the user's account
+  (the free tier is for non-commercial use). FlowGuard does not include a key.
+
+Components of pfSense CE and FreeBSD, and the softflowd package by Netgate, are not
+redistributed in this repository; they keep their own licenses.

@@ -1,0 +1,16 @@
+# Build outputs and local-only files
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+
+# Generated spike outputs (re-create with spike/offline/run_spike.sh)
+spike/offline/out_*/
+
+# Secrets and site-specific files must never be committed.
+# (The API key of the package lives only on the firewall, in /usr/local/etc/flowguard/.)
+*.key
+*.env
+.env

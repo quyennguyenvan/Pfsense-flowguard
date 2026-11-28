@@ -1,0 +1,5 @@
+FlowGuard: all-in-one network flow analytics for pfSense CE.
+Receives NetFlow/IPFIX from the softflowd package on 127.0.0.1, stores
+conversations in an embedded SQLite database on the firewall, and adds a
+Services > FlowGuard section, dashboard widget and status pages.
+No external server, no open network port, no change to firewall rules.

@@ -1,0 +1,49 @@
+#!/usr/bin/env php
+<?php
+/*
+ * Fake pfctl for the offline tests. It reads the fake pfSense configuration that write_config() saved to
+ * /tmp/fg_fake_config.json and answers like pfctl would:
+ *   pfctl -t NAME -T show      -> the addresses of the alias (one per line, as pf prints them)
+ *   pfctl -k ...               -> records the call in /tmp/fg_fake_pfctl_kills.log, exit 0
+ * It proves FlowGuard's calls, not pf's behaviour (staging T15-T18).
+ */
+$a = array_slice($argv, 1);
+$file = '/tmp/fg_fake_config.json';
+if ($a === array('-t', 'FLOWGUARD_BLOCKLIST', '-T', 'show') || $a === array('-t', 'FLOWGUARD_BLOCKNETS', '-T', 'show')) {
+	$name = $a[1];
+	if (getenv('FG_NO_TABLE')) {
+		fwrite(STDERR, "pfctl: Table does not exist.\n");
+		exit(1);
+	}
+	$c = is_file($file) ? json_decode(file_get_contents($file), true) : array();
+	$rules = isset($c['filter']['rule']) && is_array($c['filter']['rule']) ? $c['filter']['rule'] : array();
+	$live = false;
+	foreach ($rules as $r) {
+		$refs = (isset($r['source']['address']) && $r['source']['address'] === $name) || (isset($r['destination']['address']) && $r['destination']['address'] === $name);
+		if ($refs && isset($r['descr']) && strpos($r['descr'], 'FlowGuard block list') === 0 && !isset($r['disabled'])) {
+			$live = true;
+		}
+	}
+	/* like pf: the table exists once the alias is referenced by a rule in the loaded ruleset */
+	$al = array();
+	foreach (isset($c['aliases']['alias']) && is_array($c['aliases']['alias']) ? $c['aliases']['alias'] : array() as $x) {
+		if (isset($x['name']) && $x['name'] === $name) {
+			$al = preg_split('/\s+/', trim($x['address']), -1, PREG_SPLIT_NO_EMPTY);
+		}
+	}
+	if (!$live) {
+		fwrite(STDERR, "pfctl: Table does not exist.\n");
+		exit(1);
+	}
+	foreach ($al as $ip) {
+		echo '   ' . $ip . "\n";
+	}
+	exit(0);
+}
+if (isset($a[0]) && $a[0] === '-k') {
+	file_put_contents('/tmp/fg_fake_pfctl_kills.log', implode(' ', $a) . "\n", FILE_APPEND);
+	fwrite(STDERR, "0 states killed.\n");
+	exit(0);
+}
+fwrite(STDERR, "fake pfctl: unsupported arguments\n");
+exit(2);

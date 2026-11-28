@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test stand-in for ps(1) (the php:8.3-cli image has none): "ps -o rss= -o %cpu= -p PID" -> "<rss kb> <cpu>".
+echo "  ${FG_FAKE_PS_RSS:-40960} ${FG_FAKE_PS_CPU:-1.5}"

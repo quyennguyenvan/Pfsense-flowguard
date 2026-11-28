@@ -1,0 +1,49 @@
+softflowd v1.1.0 starting data collection
+Exporting flows from traffic.pcap to [127.0.0.1]:2055
+ADD FLOW seq:1 [192.168.10.5]:50001 <> [203.0.113.10]:443 proto:6 vlan>:0 vlan<:0  ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 
+ADD FLOW seq:2 [192.168.10.5]:50002 <> [203.0.113.10]:443 proto:6 vlan>:0 vlan<:0  ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 
+ADD FLOW seq:3 [192.168.10.6]:53000 <> [198.51.100.7]:53 proto:17 vlan>:0 vlan<:0  ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 
+ADD FLOW seq:4 [192.0.2.99]:123 <> [192.168.10.7]:41000 proto:17 vlan>:0 vlan<:0  ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 
+Starting expiry scan: mode 1
+Finished scan 0 flow(s) to be evicted
+Shutting down after pcap EOF
+Shutting down on user request
+Starting expiry scan: mode -1
+Queuing flow seq:3 (0xaaaad1549bd0) for expiry reason 4
+Queuing flow seq:4 (0xaaaad1549af0) for expiry reason 4
+Queuing flow seq:1 (0xaaaad1549d90) for expiry reason 1
+Queuing flow seq:2 (0xaaaad1549cb0) for expiry reason 1
+Finished scan 4 flow(s) to be evicted
+Flow 1/0: r 0 offset 393 ie 0004 len 46(0x002e)
+Flow 2/1: r 0 offset 477 ie 0004 len 130(0x0082)
+Flow 2/2: r 0 offset 561 ie 0004 len 214(0x00d6)
+Flow 2/3: r 0 offset 645 ie 0004 len 298(0x012a)
+Sending flow packet len = 648
+sent 1 netflow packets
+EXPIRED: seq:3 [192.168.10.6]:53000 <> [198.51.100.7]:53 proto:17 octets>:450 packets>:5 octets<:0 packets<:0 start:2001-09-09T01:46:43.000 finish:2001-09-09T01:46:43.040 tcp>:00 tcp<:00 flowlabel>:00000000 flowlabel<:00000000 vlan>:0 vlan<:0 ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 (0xaaaad1549bd0)
+EXPIRED: seq:4 [192.0.2.99]:123 <> [192.168.10.7]:41000 proto:17 octets>:76 packets>:1 octets<:76 packets<:1 start:2001-09-09T01:46:44.000 finish:2001-09-09T01:46:44.050 tcp>:00 tcp<:00 flowlabel>:00000000 flowlabel<:00000000 vlan>:0 vlan<:0 ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 (0xaaaad1549af0)
+EXPIRED: seq:1 [192.168.10.5]:50001 <> [203.0.113.10]:443 proto:6 octets>:2445 packets>:10 octets<:28800 packets<:20 start:2001-09-09T01:46:40.000 finish:2001-09-09T01:46:41.950 tcp>:10 tcp<:10 flowlabel>:00000000 flowlabel<:00000000 vlan>:0 vlan<:0 ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 (0xaaaad1549d90)
+EXPIRED: seq:2 [192.168.10.5]:50002 <> [203.0.113.10]:443 proto:6 octets>:2700 packets>:5 octets<:4700 packets<:5 start:2001-09-09T01:46:42.000 finish:2001-09-09T01:46:42.900 tcp>:10 tcp<:10 flowlabel>:00000000 flowlabel<:00000000 vlan>:0 vlan<:0 ether:00:00:00:00:00:00 <> 00:00:00:00:00:00 (0xaaaad1549cb0)
+Number of active flows: 0
+Packets processed: 47
+Fragments: 0
+Ignored packets: 0 (0 non-IP, 0 too short)
+Flows expired: 4 (0 forced)
+Flows exported: 4 (7 records) in 1 packets (0 failures)
+
+Expired flow statistics:  minimum       average       maximum
+  Flow bytes:                 152          9812         31245
+  Flow packets:                 2            12            30
+  Duration:                  0.04s         0.73s         1.95s
+
+Expired flow reasons:
+       tcp =         0   tcp.rst =         0   tcp.fin =         0
+       udp =         0      icmp =         0   general =         0
+   maxlife =         0
+over 2 GiB =         0
+  maxflows =         0
+   flushed =         4
+
+Per-protocol statistics:     Octets      Packets   Avg Life    Max Life
+            tcp (6):          38645           40       1.43s       1.95s
+           udp (17):            602            7       0.04s       0.05s

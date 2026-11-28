@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE packagegui SYSTEM "../schema/packages.dtd">
+<?xml-stylesheet type="text/xsl" href="../xsl/package.xsl"?>
+<packagegui>
+	<copyright>
+<![CDATA[
+/*
+ * flowguard.xml
+ *
+ * Part of FlowGuard (pfSense package). License: Apache-2.0 (see LICENSE).
+ * Structure follows Netgate's softflowd and Cron packages
+ * (net-mgmt/pfSense-pkg-softflowd, sysutils/pfSense-pkg-Cron).
+ */
+	]]>
+	</copyright>
+	<name>flowguard</name>
+	<version>%%PKGVERSION%%</version>
+	<title>FlowGuard: Settings</title>
+	<addedit_string>FlowGuard: changed settings</addedit_string>
+	<include_file>/usr/local/pkg/flowguard.inc</include_file>
+	<aftersaveredirect>/pkg_edit.php?xml=flowguard.xml</aftersaveredirect>
+	<menu>
+		<name>FlowGuard</name>
+		<tooltiptext>FlowGuard network flow analytics</tooltiptext>
+		<section>Services</section>
+		<configfile>flowguard.xml</configfile>
+		<url>/packages/flowguard/dashboard.php</url>
+	</menu>
+	<service>
+		<name>flowguard</name>
+		<rcfile>flowguard.sh</rcfile>
+		<executable>flowguardd</executable>
+		<description>FlowGuard flow collector (flowguardd)</description>
+		<custom_php_service_status_command>call_user_func(function () { require_once('/usr/local/pkg/flowguard.inc'); return flowguard_daemon_running(); })</custom_php_service_status_command>
+	</service>
+	<tabs>
+		<tab>
+			<text>Dashboard</text>
+			<url>/packages/flowguard/dashboard.php</url>
+		</tab>
+		<tab>
+			<text>Settings</text>
+			<url>/pkg_edit.php?xml=flowguard.xml</url>
+			<active/>
+		</tab>
+		<tab>
+			<text>Blocked</text>
+			<url>/packages/flowguard/blocked.php</url>
+		</tab>
+		<tab>
+			<text>Status</text>
+			<url>/packages/flowguard/status.php</url>
+		</tab>
+	</tabs>
+	<fields>
+		<field>
+			<name>Collector</name>
+			<type>listtopic</type>
+		</field>
+		<field>
+			<fielddescr>Enable FlowGuard</fielddescr>
+			<fieldname>enable</fieldname>
+			<description>Run the flow collector (flowguardd) on this firewall. It listens on 127.0.0.1 only and never changes firewall rules.</description>
+			<type>checkbox</type>
+		</field>
+		<field>
+			<fielddescr>Collector port</fielddescr>
+			<fieldname>listen_port</fieldname>
+			<description>UDP port on 127.0.0.1 that softflowd exports to. In Services &gt; softflowd set Host to 127.0.0.1 and this port, Version to 9 or 10, and leave bi-flows disabled.</description>
+			<type>input</type>
+			<default_value>2055</default_value>
+			<required/>
+		</field>
+		<field>
+			<name>Networks</name>
+			<type>listtopic</type>
+		</field>
+		<field>
+			<fielddescr>LAN interfaces</fielddescr>
+			<fieldname>lan_interfaces</fieldname>
+			<description>Interfaces whose clients are your hosts. Traffic seen here is used for per-host totals. These interfaces must also be selected in Services &gt; softflowd.</description>
+			<type>interfaces_selection</type>
+			<multiple/>
+		</field>
+		<field>
+			<fielddescr>WAN interfaces</fielddescr>
+			<fieldname>wan_interfaces</fieldname>
+			<description>Internet-facing interfaces. Traffic seen here shows which uplink was used. It is never added to host totals (it would count the same bytes twice).</description>
+			<type>interfaces_selection</type>
+			<multiple/>
+		</field>
+		<field>
+			<fielddescr>Extra LAN networks</fielddescr>
+			<fieldname>extra_lan_networks</fieldname>
+			<description>Optional. Additional internal networks in CIDR form (for example static routes behind a LAN router), separated by commas or spaces.</description>
+			<type>input</type>
+		</field>
+		<field>
+			<name>Storage and retention</name>
+			<type>listtopic</type>
+		</field>
+		<field>
+			<fielddescr>Raw flows (days)</fielddescr>
+			<fieldname>raw_days</fieldname>
+			<description>1 to 30. Individual conversation records are deleted after this many days.</description>
+			<type>input</type>
+			<default_value>7</default_value>
+			<required/>
+		</field>
+		<field>
+			<fielddescr>Hourly summaries (days)</fielddescr>
+			<fieldname>hourly_days</fieldname>
+			<description>7 to 365.</description>
+			<type>input</type>
+			<default_value>90</default_value>
+			<required/>
+		</field>
+		<field>
+			<fielddescr>Daily summaries (days)</fielddescr>
+			<fieldname>daily_days</fieldname>
+			<description>30 to 1825.</description>
+			<type>input</type>
+			<default_value>365</default_value>
+			<required/>
+		</field>
+		<field>
+			<fielddescr>Maximum database size (MB)</fielddescr>
+			<fieldname>max_db_mb</fieldname>
+			<description>20 to 20000. When the database reaches 90% of this size the oldest raw flows are deleted first. Writing pauses if the disk is nearly full. With pfSense RAM disks the limit is forced to 50 MB.</description>
+			<type>input</type>
+			<default_value>500</default_value>
+			<required/>
+		</field>
+	</fields>
+	<custom_php_install_command>
+		flowguard_install();
+	</custom_php_install_command>
+	<custom_php_deinstall_command>
+		flowguard_deinstall();
+	</custom_php_deinstall_command>
+	<custom_php_resync_config_command>
+		flowguard_sync();
+	</custom_php_resync_config_command>
+	<custom_php_validation_command>
+		flowguard_validate_form($_POST, $input_errors);
+	</custom_php_validation_command>
+	<custom_php_after_head_command>
+		flowguard_display_info();
+	</custom_php_after_head_command>
+</packagegui>
