@@ -33,7 +33,7 @@ require_once('/usr/local/pkg/flowguard/settings.inc');
 require_once('/usr/local/pkg/flowguard/daemon.inc');
 
 function fgd_log($msg) {
-	fwrite(STDERR, '[' . gmdate('c') . '] flowguardd: ' . $msg . "\n");
+	fwrite(STDERR, '[' . date('c') . '] flowguardd: ' . $msg . "\n");
 }
 
 function fgd_load_config($path) {

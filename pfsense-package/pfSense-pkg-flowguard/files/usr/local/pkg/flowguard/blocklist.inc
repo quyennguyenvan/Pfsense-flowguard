@@ -322,7 +322,7 @@ final class FlowGuardBlocklist {
 	}
 
 	private static function detailText($nowSec) {
-		return 'FlowGuard ' . gmdate('Y-m-d', $nowSec);
+		return 'FlowGuard ' . date('Y-m-d', $nowSec);
 	}
 
 	/** Set one alias to hold exactly $addresses. Returns an error text or null. Does not write the configuration. */

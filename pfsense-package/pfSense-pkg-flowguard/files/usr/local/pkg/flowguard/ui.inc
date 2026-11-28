@@ -38,12 +38,17 @@ function fg_num($n) {
 	return $n === null ? 'Unknown' : number_format((float)$n, 0, '.', ',');
 }
 
-/** Epoch milliseconds -> "2026-11-27 10:15:03 UTC" (explicit zone, no guessing). */
+/**
+ * Epoch milliseconds -> "2026-11-28 19:15:03 +07" in the firewall's own timezone
+ * (System > General Setup > Timezone, which pfSense gives to PHP). The zone
+ * abbreviation is printed so nobody has to guess which clock they are reading.
+ * Stored values stay UTC epoch milliseconds; only the display changes.
+ */
 function fg_time($ms) {
 	if ($ms === null || $ms === '') {
 		return 'Unknown';
 	}
-	return gmdate('Y-m-d H:i:s', intdiv((int)$ms, 1000)) . ' UTC';
+	return date('Y-m-d H:i:s T', intdiv((int)$ms, 1000));
 }
 
 function fg_age($ms, $nowMs) {
@@ -134,7 +139,7 @@ function fg_svg_bars(array $series, $w = 600, $h = 90) {
 	foreach ($series as $r) {
 		$sh = (int)round(((int)$r['sent'] / $max) * ($h - 4));
 		$rh = (int)round(((int)$r['recv'] / $max) * ($h - 4));
-		$title = fg_h(gmdate('Y-m-d H:00', (int)$r['hour_ts'])) . ' UTC: sent ' . fg_h(fg_bytes($r['sent'])) .
+		$title = fg_h(date('Y-m-d H:00 T', (int)$r['hour_ts'])) . ': sent ' . fg_h(fg_bytes($r['sent'])) .
 		    ', received ' . fg_h(fg_bytes($r['recv']));
 		$svg .= '<g><title>' . $title . '</title>' .
 		    '<rect x="' . $x . '" y="' . ($h - $rh - $sh) . '" width="' . $bw . '" height="' . $sh . '" fill="#d9534f"/>' .

@@ -127,7 +127,7 @@ function fg_flow_url(array $q, array $over = array()) {
 	<div class="panel-body table-responsive">
 		<table class="table table-striped table-hover table-condensed">
 			<thead><tr>
-<?php foreach (array('time' => 'Start (UTC)', 'src' => 'Client', 'dst' => 'Remote', 'sent' => 'Sent (client to remote)', 'recv' => 'Received (remote to client)') as $k => $label):
+<?php foreach (array('time' => 'Start (local time)', 'src' => 'Client', 'dst' => 'Remote', 'sent' => 'Sent (client to remote)', 'recv' => 'Received (remote to client)') as $k => $label):
 	$o = ($sort === $k && $desc) ? 'asc' : 'desc'; ?>
 				<th><a href="<?=fg_h(fg_flow_url($q, array('sort' => $k, 'order' => $o, 'page' => 0)))?>"><?=fg_h($label)?></a></th>
 <?php endforeach; ?>

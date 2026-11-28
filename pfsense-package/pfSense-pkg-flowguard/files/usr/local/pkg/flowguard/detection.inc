@@ -55,7 +55,7 @@ final class FlowGuardDetect {
 			$avgSent = array_sum(array_column($hist, 0)) / count($hist);
 			$avgDest = array_sum(array_column($hist, 1)) / count($hist);
 			list($sent, $dests) = $hours[$hour];
-			$when = gmdate('Y-m-d H:00', $hour) . ' UTC';
+			$when = date('Y-m-d H:00 T', $hour);
 
 			if ($sent >= self::SPIKE_MIN_BYTES && $sent >= self::SPIKE_FACTOR * max(1.0, $avgSent)) {
 				$ratio = $sent / max(1.0, $avgSent);

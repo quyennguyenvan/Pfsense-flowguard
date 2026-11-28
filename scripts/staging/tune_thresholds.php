@@ -230,7 +230,7 @@ function fg_tune_main(array $argv) {
 			return $b[2] <=> $a[2];
 		});
 		foreach (array_slice($cu, 0, 5) as $e) {
-			printf("    would fire now: %s at %s UTC: %s (previous average %s)\n", $e[0], gmdate('Y-m-d H:00', $e[1]), $fmt($e[2]), $fmt((int)$e[3]));
+			printf("    would fire now: %s at %s: %s (previous average %s)\n", $e[0], date('Y-m-d H:00 T', $e[1]), $fmt($e[2]), $fmt((int)$e[3]));
 		}
 	}
 	echo "\nNothing was changed. Edit /usr/local/pkg/flowguard/detection.inc by hand to adopt a suggestion, then restart flowguardd.\n";

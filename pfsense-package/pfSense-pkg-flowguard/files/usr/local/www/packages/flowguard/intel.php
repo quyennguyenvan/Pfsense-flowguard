@@ -62,7 +62,7 @@ if ($canAdmin && isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD']
 				ob_end_clean();
 			}
 			header('Content-Type: application/vnd.sqlite3');
-			header('Content-Disposition: attachment; filename="flowguard-' . gmdate('Ymd-His') . '.db"');
+			header('Content-Disposition: attachment; filename="flowguard-' . date('Ymd-His') . '.db"');
 			header('Content-Length: ' . $size);
 			header('Cache-Control: no-store');
 			readfile($tmpFile);
