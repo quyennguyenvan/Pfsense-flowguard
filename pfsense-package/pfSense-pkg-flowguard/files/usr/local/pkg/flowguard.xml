@@ -159,6 +159,14 @@
 			<description>Delete the stored bot token. Chat ids are kept, but Telegram stays off until a token is stored again.</description>
 			<type>checkbox</type>
 		</field>
+		<field>
+			<fielddescr>Send test message</fielddescr>
+			<fieldname>telegram_send_test</fieldname>
+			<type>button</type>
+			<buttonicon>fa-solid fa-paper-plane</buttonicon>
+			<buttonclass>btn-info</buttonclass>
+			<description>Uses the chat ids and bot token already saved on this firewall (press Save first if you just changed them). Sends one message: "FlowGuard test: Telegram is connected. This chat can receive alerts. Nothing was blocked." Nothing is blocked, and this button does not save the form.</description>
+		</field>
 	</fields>
 	<custom_php_install_command>
 		flowguard_install();
@@ -169,6 +177,9 @@
 	<custom_php_resync_config_command>
 		flowguard_sync();
 	</custom_php_resync_config_command>
+	<custom_php_command_before_form>
+		flowguard_telegram_test_button();
+	</custom_php_command_before_form>
 	<custom_php_validation_command>
 		flowguard_validate_form($_POST, $input_errors);
 	</custom_php_validation_command>

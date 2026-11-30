@@ -264,6 +264,66 @@ $before = count($calls);
 $tg->run($store, array('42'), array(), $nowMs, $blocker);
 t_eq(count($calls), $before, 'a LAN-host alert cannot be blocked from Telegram');
 
+/* ---- test message: proves the token, the chat and the outbound path, and blocks nothing ---- */
+$script = array(array(tg_msg(40, 42, '/test')));
+$sent = array();
+$testCalls = array();
+$tg = tg_client($store, $script, $sent, $tokFile);
+$tg->run($store, array('42'), array(), $nowMs, function () use (&$testCalls) {
+	$testCalls[] = 1;
+	return array('applied' => array(), 'rejected' => array(), 'error' => null, 'saved' => false, 'verified' => false);
+});
+t_eq($testCalls, array(), '/test does not block');
+t_eq($sent[0], FlowGuardTelegram::TEST_TEXT, '/test replies that Telegram is connected');
+t_ok(strpos($sent[0], 'Nothing was blocked.') !== false, 'the test reply says nothing was blocked');
+
+$sent = array();
+$script = array();
+$tg = tg_client(tg_store(), $script, $sent, $tokFile);
+$res = $tg->sendTest(array('42', '42', '99'));
+t_eq(array($res['ok'], $res['sent']), array(true, 2), 'one test message is sent to each chat');
+t_eq($sent[0], FlowGuardTelegram::TEST_TEXT, 'the settings test uses the same fixed text');
+t_eq($sent[1], FlowGuardTelegram::TEST_TEXT, 'the second chat gets the same text');
+t_ok(strpos($res['detail'] . implode("\n", $sent), $secret) === false, 'the test result does not contain the token');
+$down = new FlowGuardTelegram(function () {
+	return array(500, array('ok' => false));
+}, function () {
+	return array('1.1.1.1');
+}, $tokFile);
+$res = $down->sendTest(array('42'));
+t_eq($res['ok'], false, 'a refused Telegram answer is not reported as success');
+t_eq($res['sent'], 0, 'a failed test sends nothing that counts');
+
+$resultFile = sys_get_temp_dir() . '/fg-tg-result-' . getmypid() . '.json';
+$asked = array();
+$got = flowguard_send_saved_telegram_test(array('telegram_chat_ids' => '42, 99'), function (array $ids) use (&$asked) {
+	$asked = $ids;
+	return array('ok' => true, 'sent' => count($ids), 'detail' => 'test message delivered to ' . count($ids) . ' chat(s)');
+}, $resultFile);
+t_eq($asked, array('42', '99'), 'the test button uses the chat ids already saved');
+t_eq($got['ok'], true, 'the button is told the test was delivered');
+$saved = flowguard_read_telegram_test_result($resultFile);
+t_eq($saved['detail'], 'test message delivered to 2 chat(s)', 'the settings page can show the result');
+t_eq(decoct(fileperms($resultFile) & 0777), '600', 'the test result file is mode 0600');
+flowguard_write_telegram_test_result($resultFile, array('ok' => false, 'sent' => 0, 'detail' => 'leaked ' . $secret));
+t_ok(strpos(flowguard_read_telegram_test_result($resultFile)['detail'], $secret) === false, 'a token cannot be shown in the test result');
+$called = false;
+$got = flowguard_send_saved_telegram_test(array('telegram_chat_ids' => ''), function () use (&$called) {
+	$called = true;
+	return array('ok' => true, 'sent' => 1, 'detail' => 'should not send');
+}, $resultFile);
+t_ok(!$called && $got['detail'] === 'Save a private chat id before sending a test', 'a test without a saved chat id is refused');
+$got = flowguard_send_saved_telegram_test(array('telegram_chat_ids' => '42'), function () {
+	throw new RuntimeException('telegram down');
+}, $resultFile);
+t_eq($got['detail'], 'test message could not be delivered', 'a failed test is reported and does not escape');
+$_POST['telegram_send_test'] = 'Send test message';
+$ie = array();
+flowguard_validate_form(array('listen_port' => '2055', 'telegram_send_test' => 'Send test message', 'telegram_chat_ids' => '42'), $ie);
+t_eq($_POST['telegram_send_test'], '', 'Save does not store the test button');
+t_eq($ie, array(), 'the test button is not a settings error');
+@unlink($resultFile);
+
 /* no token: no HTTP */
 @unlink($tokFile);
 $called = false;
@@ -271,6 +331,7 @@ $http = function () use (&$called) { $called = true; return null; };
 $bare = new FlowGuardTelegram($http, function () { return array('1.1.1.1'); }, $tokFile);
 $bare->run(tg_store(), array('42'), array(), $nowMs, $blocker);
 t_ok(!$called, 'without a token file nothing is sent');
+t_eq($bare->sendTest(array('42'))['detail'], 'no bot token stored', 'a test message is not sent without a token');
 
 t_eq(FlowGuardTelegram::phpCall('deleteWebhook', array(), $secret), null, 'only getUpdates and sendMessage are ever called');
 

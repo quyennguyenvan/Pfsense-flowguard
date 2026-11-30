@@ -1,10 +1,10 @@
 # FlowGuard — Installation Guide (All-in-One pfSense Edition)
 
-Last updated: 2026-11-28 (package v0.4.1). Companion documents: [ROLLBACK.md](ROLLBACK.md), [OPERATIONS.md](OPERATIONS.md), [STAGING_PFSENSE.md](STAGING_PFSENSE.md).
+Last updated: 2026-11-28 (package v0.5.1). Companion documents: [ROLLBACK.md](ROLLBACK.md), [OPERATIONS.md](OPERATIONS.md), [STAGING_PFSENSE.md](STAGING_PFSENSE.md).
 
 ## 1. Read this first — what is and is not proven
 
-FlowGuard v0.4.1 runs **entirely on the pfSense box**: Netgate's `softflowd` exports flows to `127.0.0.1:2055`, the PHP daemon `flowguardd` stores them in SQLite (`/var/db/flowguard/flowguard.db`), and the pages and widget live inside the pfSense WebGUI. There is no other server, no Docker, no token and no remote API.
+FlowGuard v0.5.1 runs **entirely on the pfSense box**: Netgate's `softflowd` exports flows to `127.0.0.1:2055`, the PHP daemon `flowguardd` stores them in SQLite (`/var/db/flowguard/flowguard.db`), and the pages and widget live inside the pfSense WebGUI. There is no other server, no Docker, no token and no remote API.
 
 | Proven offline (Docker `php:8.3-cli`, no network, about 1,400 automated checks) | NOT proven — has never run on a real pfSense |
 |---|---|
@@ -65,12 +65,12 @@ FlowGuard only reads these settings; it warns you on its Status page if they do 
 On your Mac:
 ```sh
 scripts/staging/make_bundle.sh
-shasum -a 256 dist/flowguard-staging-0.4.1.tar.gz
-scp dist/flowguard-staging-0.4.1.tar.gz admin@<pfsense-ip>:/tmp/
+shasum -a 256 dist/flowguard-staging-0.5.1.tar.gz
+scp dist/flowguard-staging-0.5.1.tar.gz admin@<pfsense-ip>:/tmp/
 ```
 On the pfSense shell (option `8`; it is tcsh, so wrap redirects in `sh -c`):
 ```sh
-mv /tmp/flowguard-staging-0.4.1.tar.gz /root/ && cd /root && tar xzf flowguard-staging-0.4.1.tar.gz && cd flowguard-staging
+mv /tmp/flowguard-staging-0.5.1.tar.gz /root/ && cd /root && tar xzf flowguard-staging-0.5.1.tar.gz && cd flowguard-staging
 sh -c 'pkg check -sa > /root/flowguard-staging/pkgcheck-before.txt 2>&1'
 ./pfsense_snapshot.sh take before
 ./pfsense_build_pkg.sh install ./pfSense-pkg-flowguard
@@ -114,7 +114,7 @@ grep -n -i flowguard /conf/config.xml          # settings only, no secrets
 
 Still not implemented: automatic (scheduled) GeoIP updates or reputation checks (deliberately: everything is on-demand), a "simulation mode" for blocks, per-user block quotas. The alert thresholds are constants (`detection.inc`), not a form; `scripts/staging/tune_thresholds.php` suggests values from your own traffic for the two LAN-host rules.
 
-**v0.5.0** adds Telegram (opt-in, *Services > FlowGuard > Settings*). Three new alerts name a public address that sent a lot of traffic into the LAN, touched many LAN hosts, or hit many LAN ports. If you store a bot token and a private chat id, that chat is told. `/block` does nothing until `/yes`. The token is not kept in the configuration. This has not been tried on a real pfSense (staging T26).
+**v0.5.1** adds Telegram (opt-in, *Services > FlowGuard > Settings*). Three new alerts name a public address that sent a lot of traffic into the LAN, touched many LAN hosts, or hit many LAN ports. If you store a bot token and a private chat id, that chat is told. Press Save, then **Send test message**: the chat should receive "FlowGuard test: Telegram is connected." The button uses the settings already saved and does not block anything. `/test` in that chat replies with the same sentence. Neither one blocks anything. `/block` does nothing until `/yes`. The token is not kept in the configuration. This has not been tried on a real pfSense (staging T26).
 
 ## 4b. GeoIP (DB-IP Lite) and reputation (AbuseIPDB) — Services > FlowGuard > Intelligence
 

@@ -12,6 +12,7 @@
  *     the audit log, a health row, or a message this class returns.
  *   - Outbound HTTPS to api.telegram.org only, through the URL guard. The token
  *     is added to the request only inside phpCall(), which returns no URL.
+ *   - /test and /start reply with one fixed sentence and change nothing.
  *   - /block and /unblock do not change the firewall. /yes with the single-use
  *     code does, by calling the blocker the caller supplies (blocklist.inc on
  *     the firewall). This file does not load the packet filter itself.
@@ -30,6 +31,7 @@ final class FlowGuardTelegram {
 	const MAX_CHATS = 5;
 	const MAX_USERS = 10;
 	const MAX_SENT = 80;
+	const TEST_TEXT = 'FlowGuard test: Telegram is connected. This chat can receive alerts. Nothing was blocked.';
 
 	private $http;
 	private $guard;
@@ -228,6 +230,10 @@ final class FlowGuardTelegram {
 			return;
 		}
 		list($verb, $rest) = $cmd;
+		if ($verb === 'test' || $verb === 'start') {
+			$this->reply($chatId, self::TEST_TEXT);
+			return;
+		}
 		if ($verb === 'emergency' || $verb === 'disable') {
 			$this->reject($store, $nowMs, $chatId, 'emergency disable refused');
 			$this->reply($chatId, 'Emergency Disable is only on Services > FlowGuard > Blocked. Nothing was changed.');
@@ -395,6 +401,44 @@ final class FlowGuardTelegram {
 			$state['sent_ids'] = array_slice($state['sent_ids'], -self::MAX_SENT);
 		}
 		return $sent;
+	}
+
+	/**
+	 * Send one fixed message to each private chat id. Nothing is blocked.
+	 * Returns array(ok, sent, detail). The detail never contains the bot token.
+	 */
+	public function sendTest(array $chatIds) {
+		$ids = array();
+		foreach ($chatIds as $id) {
+			if (is_int($id) || (is_string($id) && preg_match('/\A[1-9][0-9]{0,15}\z/', $id))) {
+				$s = (string)$id;
+				if (!in_array($s, $ids, true)) {
+					$ids[] = $s;
+				}
+			}
+		}
+		if (!$ids) {
+			return array('ok' => false, 'sent' => 0, 'detail' => 'add a private chat id before sending a test');
+		}
+		if (count($ids) > self::MAX_CHATS) {
+			$ids = array_slice($ids, 0, self::MAX_CHATS);
+		}
+		if ($this->readToken($why) === null) {
+			return array('ok' => false, 'sent' => 0, 'detail' => $why !== null ? $why : 'no bot token stored');
+		}
+		$sent = 0;
+		foreach ($ids as $id) {
+			if ($this->reply($id, self::TEST_TEXT)) {
+				$sent++;
+			}
+		}
+		if ($sent === count($ids)) {
+			return array('ok' => true, 'sent' => $sent, 'detail' => 'test message delivered to ' . $sent . ' chat(s)');
+		}
+		if ($sent > 0) {
+			return array('ok' => false, 'sent' => $sent, 'detail' => 'test message delivered to ' . $sent . ' of ' . count($ids) . ' chats');
+		}
+		return array('ok' => false, 'sent' => 0, 'detail' => 'test message could not be delivered');
 	}
 
 	public static function alertText(array $r) {

@@ -157,6 +157,7 @@ Phase 8 watches LAN hosts. Phase 11 adds signals for a **public** address sendin
 | FR-TG-08 | `/unblock <public-ip>` uses the same confirmation and the same unblock path. Networks (CIDR) and Emergency Disable are refused from Telegram. | L |
 | FR-TG-09 | The block manager's refusals apply unchanged (private, reserved, CGNAT, protected firewall addresses, caps). The chat is told the reason. A refused or unconfirmed command writes nothing to the firewall. | L |
 | FR-TG-10 | Audit actor is `telegram:<chat id>`. Result is `success`, `failed`, or `verify_failed`, matching the WebGUI. The bot token never appears in the audit row, the database, or the system log. | L |
+| FR-TG-11 | **Send test message** uses the chat ids and bot token already saved and sends one fixed sentence that the chat is connected and nothing was blocked. The button does not save the form and does not change the firewall. `/test` and `/start` in an allowlisted private chat reply with the same sentence. A failed send is shown on the settings page and does not change the firewall. | L |
 
 ---
 

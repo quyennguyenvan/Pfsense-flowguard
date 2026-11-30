@@ -47,7 +47,7 @@ foreach (["/packagegui/name","/packagegui/menu/section","/packagegui/include_fil
   if ($x->query($q)->length !== 1) { echo "MISSING $q\n"; exit(1); }
 }
 $names = []; foreach ($x->query("/packagegui/fields/field/fieldname") as $n) $names[] = $n->textContent;
-$want = ["enable","listen_port","lan_interfaces","wan_interfaces","extra_lan_networks","raw_days","hourly_days","daily_days","max_db_mb","telegram_chat_ids","telegram_user_ids","telegram_bot_token","telegram_remove_token"];
+$want = ["enable","listen_port","lan_interfaces","wan_interfaces","extra_lan_networks","raw_days","hourly_days","daily_days","max_db_mb","telegram_chat_ids","telegram_user_ids","telegram_bot_token","telegram_remove_token","telegram_send_test"];
 if ($names !== $want) { echo "FIELDS differ: ".implode(",",$names)."\n"; exit(1); }
 echo "ok fields: ".implode(",", $names)."\n";
 $st = $x->query("/packagegui/service/custom_php_service_status_command")->item(0)->textContent;

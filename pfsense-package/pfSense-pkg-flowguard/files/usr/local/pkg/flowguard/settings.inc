@@ -24,6 +24,7 @@ foreach (array(
     'FLOWGUARD_GEO_FILE' => '/var/db/flowguard/geoip.db',
     'FLOWGUARD_ABUSE_KEY_FILE' => '/usr/local/etc/flowguard/abuseipdb.key',
     'FLOWGUARD_TELEGRAM_TOKEN_FILE' => '/usr/local/etc/flowguard/telegram.token',
+    'FLOWGUARD_TELEGRAM_TEST_FILE' => '/var/db/flowguard/telegram_test.json',
     'FLOWGUARD_JOB_SCRIPT' => '/usr/local/libexec/flowguard_job.php',
     'FLOWGUARD_JOB_DIR' => '/var/db/flowguard',
     'FLOWGUARD_PHP_CLI' => '/usr/local/bin/php',
@@ -127,6 +128,75 @@ function flowguard_validate_settings(array $post) {
 		$errors[] = 'Telegram user ids must be 1 to ' . FlowGuardTelegram::MAX_USERS . ' positive numbers, or left empty.';
 	}
 	return $errors;
+}
+
+/** Keep a test-message result free of control characters and of anything shaped like a bot token. */
+function flowguard_telegram_test_detail($detail) {
+	$s = is_string($detail) ? preg_replace('/[\x00-\x1f\x7f]+/', ' ', $detail) : '';
+	$s = preg_replace('/[0-9]{6,16}:[A-Za-z0-9_-]{30,64}/', '[redacted]', $s);
+	return substr(trim($s), 0, 200);
+}
+
+/** array(ok, sent, detail, at) or null. */
+function flowguard_read_telegram_test_result($file) {
+	if (!is_file($file) || is_link($file) || filesize($file) > 1000) {
+		return null;
+	}
+	$j = json_decode((string)@file_get_contents($file), true);
+	if (!is_array($j) || !isset($j['detail'])) {
+		return null;
+	}
+	return array(
+		'ok' => !empty($j['ok']),
+		'sent' => isset($j['sent']) ? (int)$j['sent'] : 0,
+		'detail' => flowguard_telegram_test_detail($j['detail']),
+		'at' => isset($j['at']) ? (int)$j['at'] : 0,
+	);
+}
+
+function flowguard_write_telegram_test_result($file, array $res) {
+	$dir = dirname($file);
+	if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
+		return;
+	}
+	$payload = json_encode(array(
+		'ok' => !empty($res['ok']),
+		'sent' => isset($res['sent']) ? (int)$res['sent'] : 0,
+		'detail' => flowguard_telegram_test_detail(isset($res['detail']) ? $res['detail'] : ''),
+		'at' => time(),
+	));
+	$tmp = $file . '.tmp' . getmypid();
+	$old = umask(0077);
+	$ok = @file_put_contents($tmp, $payload) !== false;
+	umask($old);
+	if ($ok) {
+		@chmod($tmp, 0600);
+		@rename($tmp, $file);
+	}
+}
+
+/**
+ * Send one test message from the Telegram settings already stored (chat ids in the
+ * firewall configuration, bot token in its file). $send($chatIds) returns array(ok, sent, detail).
+ * Nothing is blocked. A failed send is recorded and does not throw.
+ */
+function flowguard_send_saved_telegram_test(array $settings, $send, $resultFile) {
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	$chats = FlowGuardTelegram::idList(isset($settings['telegram_chat_ids']) ? $settings['telegram_chat_ids'] : '', FlowGuardTelegram::MAX_CHATS);
+	if ($chats === null || !$chats) {
+		$res = array('ok' => false, 'sent' => 0, 'detail' => 'Save a private chat id before sending a test');
+	} else {
+		try {
+			$res = call_user_func($send, $chats);
+		} catch (Throwable $t) {
+			$res = null;
+		}
+		if (!is_array($res) || !isset($res['detail'])) {
+			$res = array('ok' => false, 'sent' => 0, 'detail' => 'test message could not be delivered');
+		}
+	}
+	flowguard_write_telegram_test_result($resultFile, $res);
+	return $res;
 }
 
 /**

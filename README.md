@@ -31,7 +31,8 @@ There is no external server.
 - From an allowlisted private chat, block that one address after `/yes`. The default block lasts 24 hours
   and uses the same firewall path as the Block button. Alerts never block by themselves.
 - The bot token is a root-only file, not part of the firewall configuration. Turn it on under
-  *Services > FlowGuard > Settings*. It has not been tried on a real pfSense yet (staging T26).
+  *Services > FlowGuard > Settings*. Press Save, then **Send test message**, to confirm
+  the chat receives "FlowGuard test: Telegram is connected." It has not been tried on a real pfSense yet (staging T26).
 
 ## What it never does
 

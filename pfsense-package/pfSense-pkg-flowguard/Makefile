@@ -8,7 +8,7 @@
 # License: Apache-2.0 (see LICENSE).
 
 PORTNAME=	pfSense-pkg-flowguard
-PORTVERSION=	0.5.0
+PORTVERSION=	0.5.1
 CATEGORIES=	net-mgmt
 MASTER_SITES=	# empty
 DISTFILES=	# empty

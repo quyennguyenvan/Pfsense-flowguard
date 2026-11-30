@@ -60,6 +60,7 @@ if ($job === 'expire') {
 
 if ($job === 'telegram') {
 	require_once('/usr/local/pkg/flowguard.inc');
+	require_once('/usr/local/pkg/flowguard/intelligence.inc');
 	require_once('/usr/local/pkg/flowguard/telegram.inc');
 	require_once('/usr/local/pkg/flowguard/blocklist.inc');
 	try {

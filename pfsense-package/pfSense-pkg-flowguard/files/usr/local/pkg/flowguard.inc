@@ -51,6 +51,40 @@ function flowguard_post_to_settings(array $post) {
 	return $out;
 }
 
+/*
+ * custom_php_command_before_form: the "Send test message" button.
+ * Reads the chat ids already saved and the bot token already stored, sends one
+ * fixed message, and returns to this page. It does not save the form and it
+ * does not change the firewall. Save still only stores settings.
+ */
+function flowguard_telegram_test_button() {
+	$pressed = isset($_POST['telegram_send_test']) && is_string($_POST['telegram_send_test']) && $_POST['telegram_send_test'] !== '';
+	if (!$pressed) {
+		return;
+	}
+	require_once('/usr/local/pkg/flowguard/intelligence.inc');
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	try {
+		flowguard_send_saved_telegram_test(flowguard_get_settings(), function (array $chatIds) {
+			$tg = new FlowGuardTelegram(function ($method, array $payload) {
+				return FlowGuardTelegram::phpCallFromFile($method, $payload, FLOWGUARD_TELEGRAM_TOKEN_FILE);
+			}, array('FlowGuardRdap', 'phpResolve'), FLOWGUARD_TELEGRAM_TOKEN_FILE);
+			return $tg->sendTest($chatIds);
+		}, FLOWGUARD_TELEGRAM_TEST_FILE);
+	} catch (Throwable $t) {
+		flowguard_write_telegram_test_result(FLOWGUARD_TELEGRAM_TEST_FILE, array(
+			'ok' => false, 'sent' => 0, 'detail' => 'test message could not be delivered',
+		));
+		if (function_exists('log_error')) {
+			log_error('FlowGuard: Telegram test message could not be delivered');
+		}
+	}
+	if (function_exists('pfSenseHeader')) {
+		pfSenseHeader('/pkg_edit.php?xml=flowguard.xml');
+	}
+	exit;
+}
+
 /* custom_php_validation_command in flowguard.xml */
 function flowguard_validate_form($post, &$input_errors) {
 	if (!is_array($post)) {
@@ -59,9 +93,11 @@ function flowguard_validate_form($post, &$input_errors) {
 	foreach (flowguard_consume_telegram_token($post, FLOWGUARD_TELEGRAM_TOKEN_FILE) as $e) {
 		$input_errors[] = $e;
 	}
-	/* The package framework saves every field. The token box is blanked first so config.xml never receives it. */
+	/* The package framework saves every field. The token box is blanked so config.xml never receives it.
+	   The test button is not a setting: blank it so a press is not written into the configuration. */
 	$_POST['telegram_bot_token'] = '';
 	$_POST['telegram_remove_token'] = '';
+	$_POST['telegram_send_test'] = '';
 	$errs = flowguard_validate_settings(flowguard_post_to_settings($post));
 	foreach ($errs as $e) {
 		$input_errors[] = $e;
@@ -234,6 +270,10 @@ function flowguard_display_info() {
 		$msg .= '<br>Telegram: token stored (ending ' . htmlspecialchars((string)$tst['last4']) . '), ' . (int)$chats . ' allowlisted chat(s). Reports name a public address only. Nothing is blocked until /yes.';
 	} else {
 		$msg .= '<br>Telegram: off' . ($tst['problem'] !== null ? ' (' . htmlspecialchars($tst['problem']) . ')' : '') . '.';
+	}
+	$test = flowguard_read_telegram_test_result(FLOWGUARD_TELEGRAM_TEST_FILE);
+	if ($test !== null && $test['detail'] !== '') {
+		$msg .= '<br>Last Telegram test: ' . htmlspecialchars($test['detail']) . '.';
 	}
 	print_info_box($msg, 'info', '');
 	if ($warnings) {
