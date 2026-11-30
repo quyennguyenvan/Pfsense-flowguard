@@ -40,6 +40,10 @@ All FlowGuard operations take place inside the pfSense WebGUI (*Status > Dashboa
 | `destination_fanout` | a LAN host contacted >= 200 distinct destinations in the last hour AND >= 5x its average | medium |
 Thresholds are constants in `detection.inc`; they are untuned until you run `scripts/staging/tune_thresholds.php` on real traffic (section 5) and a 24 h burn-in (TASK-P9-01).
 
+**Phase 11 (v0.5.0)** adds three signals for a public address sending traffic **into** the LAN: `inbound_burst` (≥ 50 MiB in the hour), `inbound_host_fanout` (≥ 20 LAN hosts), `inbound_port_sweep` (≥ 30 ports on LAN hosts). They are signals. Nothing is blocked because an alert fired.
+
+Telegram is off until *Services > FlowGuard > Settings* has at least one private chat id and a bot token. The token is stored in `/usr/local/etc/flowguard/telegram.token` (mode 0600) and the settings box is cleared; it is not in `config.xml`. The collector then polls `api.telegram.org` (outbound only). A report names the public address, the counts and the top ports, and says that nothing was blocked. `/block` does not block. `/yes` plus the code does, for 24 hours, through the same block list as the web page. Add the word `permanent` only for a block with no expiry. `/unblock` uses the same confirmation. Networks and Emergency Disable are refused in the chat; use the Blocked tab for those. A second chat, a group, a private address and a protected address are refused. Staging T26 has not been run.
+
 ## 3. Backups and Configuration History
 
 1. **pfSense configuration (`config.xml`):** Standard *Diagnostics > Backup & Restore* backs up FlowGuard settings, `FLOWGUARD_BLOCKLIST` alias, and managed rules. It contains **no** API keys (the AbuseIPDB key lives in `/usr/local/etc/flowguard/abuseipdb.key`, mode 0600, and is **not** in any config backup: re-enter it after restoring on a new machine).

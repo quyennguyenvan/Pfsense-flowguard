@@ -53,7 +53,16 @@ function flowguard_post_to_settings(array $post) {
 
 /* custom_php_validation_command in flowguard.xml */
 function flowguard_validate_form($post, &$input_errors) {
-	$errs = flowguard_validate_settings(flowguard_post_to_settings(is_array($post) ? $post : array()));
+	if (!is_array($post)) {
+		$post = array();
+	}
+	foreach (flowguard_consume_telegram_token($post, FLOWGUARD_TELEGRAM_TOKEN_FILE) as $e) {
+		$input_errors[] = $e;
+	}
+	/* The package framework saves every field. The token box is blanked first so config.xml never receives it. */
+	$_POST['telegram_bot_token'] = '';
+	$_POST['telegram_remove_token'] = '';
+	$errs = flowguard_validate_settings(flowguard_post_to_settings($post));
 	foreach ($errs as $e) {
 		$input_errors[] = $e;
 	}
@@ -192,7 +201,8 @@ function flowguard_deinstall() {
 	unlink_if_exists(FLOWGUARD_RUNTIME_FILE);
 	log_error('FlowGuard: package removed. Kept (they are yours; delete them if you no longer need them): the database directory ' .
 	    FLOWGUARD_DB_DIR . ' (flowguard.db, geoip.db, job files) and, if you stored one, the AbuseIPDB key file ' .
-	    FLOWGUARD_ABUSE_KEY_FILE . ' (remove the key on Services > FlowGuard > Intelligence BEFORE uninstalling, or delete the file). ' .
+	    FLOWGUARD_ABUSE_KEY_FILE . ' and the Telegram bot token ' . FLOWGUARD_TELEGRAM_TOKEN_FILE .
+	    ' (remove them on Services > FlowGuard BEFORE uninstalling, or delete the files). ' .
 	    'If you blocked addresses or networks, the aliases FLOWGUARD_BLOCKLIST and FLOWGUARD_BLOCKNETS and the "FlowGuard block list" ' .
 	    'floating rules are still in the firewall; use Emergency Disable on the Blocked page BEFORE uninstalling to remove them. ' .
 	    'Temporary blocks are no longer lifted automatically once the collector is gone.');
@@ -212,6 +222,19 @@ function flowguard_display_info() {
 		}
 	}
 	$msg .= 'Collector: ' . (flowguard_daemon_running() ? 'running' : 'not running');
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	$tg = new FlowGuardTelegram(function () {
+		return null;
+	}, function () {
+		return array();
+	}, FLOWGUARD_TELEGRAM_TOKEN_FILE);
+	$tst = $tg->tokenState();
+	$chats = isset($cfg['telegram_chat_ids']) ? count($cfg['telegram_chat_ids']) : 0;
+	if ($tst['present']) {
+		$msg .= '<br>Telegram: token stored (ending ' . htmlspecialchars((string)$tst['last4']) . '), ' . (int)$chats . ' allowlisted chat(s). Reports name a public address only. Nothing is blocked until /yes.';
+	} else {
+		$msg .= '<br>Telegram: off' . ($tst['problem'] !== null ? ' (' . htmlspecialchars($tst['problem']) . ')' : '') . '.';
+	}
 	print_info_box($msg, 'info', '');
 	if ($warnings) {
 		print_info_box(implode('<br>', array_map('htmlspecialchars', $warnings)), 'warning', '');

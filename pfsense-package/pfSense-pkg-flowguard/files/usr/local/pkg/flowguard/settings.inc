@@ -23,6 +23,7 @@ define('FLOWGUARD_LISTEN_HOST', '127.0.0.1');
 foreach (array(
     'FLOWGUARD_GEO_FILE' => '/var/db/flowguard/geoip.db',
     'FLOWGUARD_ABUSE_KEY_FILE' => '/usr/local/etc/flowguard/abuseipdb.key',
+    'FLOWGUARD_TELEGRAM_TOKEN_FILE' => '/usr/local/etc/flowguard/telegram.token',
     'FLOWGUARD_JOB_SCRIPT' => '/usr/local/libexec/flowguard_job.php',
     'FLOWGUARD_JOB_DIR' => '/var/db/flowguard',
     'FLOWGUARD_PHP_CLI' => '/usr/local/bin/php',
@@ -44,6 +45,10 @@ function flowguard_default_settings() {
 		'hourly_days' => '90',
 		'daily_days' => '365',
 		'max_db_mb' => '500',
+		'telegram_chat_ids' => '',
+		'telegram_user_ids' => '',
+		'telegram_bot_token' => '',
+		'telegram_remove_token' => '',
 	);
 }
 
@@ -111,6 +116,40 @@ function flowguard_validate_settings(array $post) {
 	if (!in_array($s['enable'], array('on', 'off', ''), true)) {
 		$errors[] = 'Invalid enable value.';
 	}
+	if (isset($s['telegram_bot_token']) && trim((string)$s['telegram_bot_token']) !== '') {
+		$errors[] = 'The Telegram bot token is stored in a file, not in the firewall configuration. Enter it again.';
+	}
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	if (FlowGuardTelegram::idList(isset($s['telegram_chat_ids']) ? $s['telegram_chat_ids'] : '', FlowGuardTelegram::MAX_CHATS) === null) {
+		$errors[] = 'Telegram chat ids must be 1 to ' . FlowGuardTelegram::MAX_CHATS . ' positive numbers (a private chat), separated by spaces or commas.';
+	}
+	if (FlowGuardTelegram::idList(isset($s['telegram_user_ids']) ? $s['telegram_user_ids'] : '', FlowGuardTelegram::MAX_USERS) === null) {
+		$errors[] = 'Telegram user ids must be 1 to ' . FlowGuardTelegram::MAX_USERS . ' positive numbers, or left empty.';
+	}
+	return $errors;
+}
+
+/**
+ * Take a bot token out of a settings POST before it can be saved in config.xml.
+ * A non-empty token is written to $file. A remove flag deletes the file.
+ * Both fields are blanked on $post. Returns error strings; none of them contain the token.
+ */
+function flowguard_consume_telegram_token(array &$post, $file) {
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	$errors = array();
+	$remove = isset($post['telegram_remove_token']) && $post['telegram_remove_token'] !== '' && $post['telegram_remove_token'] !== 'off';
+	if ($remove && !FlowGuardTelegram::removeToken($file)) {
+		$errors[] = 'Could not remove the Telegram bot token file.';
+	}
+	$posted = isset($post['telegram_bot_token']) ? trim((string)$post['telegram_bot_token']) : '';
+	if ($posted !== '') {
+		$err = FlowGuardTelegram::storeToken($file, $posted);
+		if ($err !== null) {
+			$errors[] = $err;
+		}
+	}
+	$post['telegram_bot_token'] = '';
+	$post['telegram_remove_token'] = '';
 	return $errors;
 }
 
@@ -169,7 +208,24 @@ function flowguard_build_runtime_config(array $settings, array $softflowd, array
 		'max_db_mb' => (int)$settings['max_db_mb'],
 		'ram_disk' => !empty($opts['ram_disk']),
 		'db_file' => FLOWGUARD_DB_FILE,
+		'telegram_chat_ids' => array(),
+		'telegram_user_ids' => array(),
 	);
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	$chats = FlowGuardTelegram::idList(isset($settings['telegram_chat_ids']) ? $settings['telegram_chat_ids'] : '', FlowGuardTelegram::MAX_CHATS);
+	$users = FlowGuardTelegram::idList(isset($settings['telegram_user_ids']) ? $settings['telegram_user_ids'] : '', FlowGuardTelegram::MAX_USERS);
+	if ($chats === null) {
+		$warnings[] = 'Telegram chat ids are not valid, so Telegram stays off.';
+	} else {
+		$cfg['telegram_chat_ids'] = $chats;
+	}
+	if ($users === null) {
+		$warnings[] = 'Telegram user ids are not valid, so Telegram stays off.';
+		$cfg['telegram_chat_ids'] = array();
+		$cfg['telegram_user_ids'] = array();
+	} else {
+		$cfg['telegram_user_ids'] = $users;
+	}
 
 	if (!empty($opts['ram_disk'])) {
 		if ($cfg['max_db_mb'] > 50) {

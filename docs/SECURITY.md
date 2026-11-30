@@ -147,3 +147,21 @@ All firewall safety rules from Revision 1.0 remain strictly in force:
 - A temporary block only expires while the collector runs. If the collector is down, the block simply stays (fail closed), and the Blocked tab marks it as overdue.
 - A wrongly blocked large network (up to a /16 = 65,536 addresses) can be much more disruptive than a single address. Mitigations: the impact preview, the protected-address refusal, the confirmation dialog, temporary durations, Unblock and Emergency Disable. There is no second approver.
 - Country data is statistical (DB-IP Lite) or registry-based (RDAP): never use either as proof of location or intent.
+
+---
+
+## 10. Telegram (Phase 11, ADR-027, v0.5.0)
+
+Implemented in `telegram.inc` and `flowguard_job.php`. The collector starts the helper; it does not read the token. Offline tests cover the rows below. A real chat and a real `pfctl` table are staging T26.
+
+| Control | Required behaviour |
+|---|---|
+| Off by default | No token and no chat id means no outbound call and no command handling. |
+| Secret | Bot token in `/usr/local/etc/flowguard/telegram.token`, mode 0600, atomic write, symlink refused, never in `config.xml`, HTML, logs, or `audit_log`. Settings page shows the last 4 characters only. |
+| Network | Outbound HTTPS to `api.telegram.org` only, through `netguard.inc`. Long polling. No listening socket (NFR-04). No webhook. |
+| Who can block | Allowlisted private chat ids. If a user-id list is set, that user must match too. Group chats and unknown chats are dropped. |
+| No automatic block | `inbound_burst`, `inbound_host_fanout`, and `inbound_port_sweep` only write `security_alerts` (SAFE-02). |
+| Confirmation | `/block` stores a single-use code for 5 minutes. `/yes <code>` is the only Telegram action that calls `blocklist.inc`. |
+| Scope | One public address. Default 24 hours. Permanent only with the word `permanent`. CIDR and Emergency Disable refused. Protected-address refusals unchanged (SEC-IN-02). |
+| Audit | Actor `telegram:<chat id>`. Same result values as a WebGUI block. |
+| Report text | Public address, rule, byte and host and port counts, top 3 ports. No LAN hostname, no MAC, no raw flow, no token. |

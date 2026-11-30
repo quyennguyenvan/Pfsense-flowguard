@@ -138,6 +138,26 @@ Modular PHP rule runner inside `flowguardd` evaluating SQLite hourly/daily basel
 | FR-SET-04 | Service control in *Status > Services* (`flowguardd`) + online SQLite backup download from GUI. | M |
 | FR-PKG-01..05 | Clean `pkg` install, upgrade, and uninstall with **zero core file modifications**; uninstall preserves `/var/db/flowguard` and `/usr/local/etc/flowguard` unless operator explicitly purges data. | M |
 
+### 3.14 Telegram reports and confirmed block (Module 14, Phase 11)
+
+Phase 8 watches LAN hosts. Phase 11 adds signals for a **public** address sending abnormal traffic **from the Internet into the LAN**, reports that address to an opt-in Telegram chat, and lets that chat block the address after an explicit confirmation. FlowGuard does not inspect payloads; "abnormal" means the behaviour in `FR-DET-08..10`. Specified in ADR-027. Implemented in v0.5.0 and tested offline. Staging T26 is not run.
+
+| ID | Requirement | Pri |
+|---|---|---|
+| FR-DET-08 | `inbound_burst`: one public source delivered ≥ 50 MiB inbound to LAN hosts in the last hour, and either first seen in that hour or ≥ 5× its previous-hour average (multiplier only after 6+ hours of history). | L |
+| FR-DET-09 | `inbound_host_fanout`: one public source contacted ≥ 20 distinct LAN hosts in the last hour. | L |
+| FR-DET-10 | `inbound_port_sweep`: one public source hit ≥ 30 distinct destination ports on LAN hosts in the last hour. | L |
+| FR-TG-01 | Telegram is off until an administrator stores a bot token and at least one chat id. The token is a 0600 file under `/usr/local/etc/flowguard/`, never in `config.xml`, never displayed except its last 4 characters. | L |
+| FR-TG-02 | The collector reaches Telegram only by outbound HTTPS to `api.telegram.org` (URL guard). It long-polls `getUpdates`. It opens no listening port. | L |
+| FR-TG-03 | A new `FR-DET-08..10` alert is sent once to each allowlisted private chat: public address, rule, severity, bytes in, distinct LAN hosts, distinct ports, top 3 ports, and an explicit statement that nothing was blocked. No hostnames, MAC addresses, or raw flows. The same rule and address is not sent again for 6 hours. | L |
+| FR-TG-04 | If Telegram cannot be reached, the alert still appears on the Alerts tab. Delivery failure is recorded and does not change the firewall. | L |
+| FR-TG-05 | Only an allowlisted private chat (and, if configured, an allowlisted Telegram user id) may send commands. Group chats and every other chat are ignored. | L |
+| FR-TG-06 | `/block` (by alert id or by a single public address) does not block. The bot replies with a one-line impact summary and a single-use code that expires in 5 minutes. `/yes <code>` is what applies the block. | L |
+| FR-TG-07 | A confirmed `/block` is a 24-hour block of that one public address, through the same block manager as the WebGUI (alias, rules, pf table check, audit, expiry). A permanent block requires the word `permanent` on `/block` and a matching `/yes`. | L |
+| FR-TG-08 | `/unblock <public-ip>` uses the same confirmation and the same unblock path. Networks (CIDR) and Emergency Disable are refused from Telegram. | L |
+| FR-TG-09 | The block manager's refusals apply unchanged (private, reserved, CGNAT, protected firewall addresses, caps). The chat is told the reason. A refused or unconfirmed command writes nothing to the firewall. | L |
+| FR-TG-10 | Audit actor is `telegram:<chat id>`. Result is `success`, `failed`, or `verify_failed`, matching the WebGUI. The bot token never appears in the audit row, the database, or the system log. | L |
+
 ---
 
 ## 4. Non-Functional Requirements

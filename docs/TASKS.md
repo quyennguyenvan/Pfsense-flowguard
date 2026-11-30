@@ -1,4 +1,4 @@
-# FlowGuard — Tasks (Revision 2.1 — All-in-One pfSense Edition)
+# FlowGuard — Tasks (Revision 2.2 — All-in-One pfSense Edition)
 
 Status: `[x]` done with evidence, `[ ]` pending, `[~]` partial, `[!]` waiting on owner.
 
@@ -29,6 +29,16 @@ Status: `[x]` done with evidence, `[ ]` pending, `[~]` partial, `[!]` waiting on
 - [ ] **P7-01** Staging evidence for the block manager: T15-T18 (`STAGING_PFSENSE.md`). Owner has already authorised immediate mode (ADR-024); this task is now *verification*, not permission.
 - [ ] Staging evidence for v0.4.0: T19-T23, T25 (`STAGING_PFSENSE.md`).
 - [ ] **P10-02** Fill in and sign `docs/RELEASE_CHECKLIST.md` with the staging results, then publish.
+
+## Phase 11 — Telegram (v0.5.0, ADR-027)
+
+Spec: `docs/IMPLEMENTATION_ROADMAP.md` §4. Offline checks are in `tests/php/telegram_test.php` (71) and the inbound cases in `daemon_test.php`. Staging T26 is still yours.
+
+- [x] **TASK-P11-01** Inbound signals `inbound_burst`, `inbound_host_fanout`, `inbound_port_sweep`. Public remote address only. 6-hour suppression per rule and address. The detector does not block and does not call Telegram.
+- [x] **TASK-P11-02** Opt-in Telegram notifier. Token in `/usr/local/etc/flowguard/telegram.token` (0600, blanked out of `config.xml`). The collector starts `flowguard_job.php telegram`, which polls `api.telegram.org` through the URL guard. The message has the public IP, rule, bytes, host count, port count, top 3 ports, and the line that nothing was blocked.
+- [x] **TASK-P11-03** Commands `/block`, `/yes`, `/unblock` from an allowlisted private chat only. One-time 5-minute confirmation. Default block is 24 hours; a permanent block needs the word `permanent` and `/yes`. Same `blocklist.inc` path, refusals, pf table check, and audit actor `telegram:<chat id>`. No network blocks and no Emergency Disable from Telegram.
+- [x] **TASK-P11-04** Offline tests on canned Bot API replies: replayed updates, a chat that is not allowlisted, a missing confirmation, protected and private addresses, the token absent from health, audit and replies.
+- [ ] **TASK-P11-05** Staging T26: token file mode, one report delivered, one harmless public address blocked and unblocked from Telegram, a second chat ignored.
 - [x] **P2-44** The retired Revision 1.0 stack (`analytics/`, `deployment/`, `database/`, lab/prod scripts, Python tests, `docs/DOCKER_LAB.md`) is no longer part of the public repository. It was kept privately; the PHP port is tested against the captured fixtures.
 
 ## History

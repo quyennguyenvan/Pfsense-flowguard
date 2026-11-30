@@ -17,6 +17,7 @@ pkg/flowguard/reputation.inc
 pkg/flowguard/resolver.inc
 pkg/flowguard/settings.inc
 pkg/flowguard/storage.inc
+pkg/flowguard/telegram.inc
 pkg/flowguard/ui.inc
 www/packages/flowguard/alerts.php
 www/packages/flowguard/audit.php

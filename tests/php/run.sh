@@ -47,7 +47,7 @@ foreach (["/packagegui/name","/packagegui/menu/section","/packagegui/include_fil
   if ($x->query($q)->length !== 1) { echo "MISSING $q\n"; exit(1); }
 }
 $names = []; foreach ($x->query("/packagegui/fields/field/fieldname") as $n) $names[] = $n->textContent;
-$want = ["enable","listen_port","lan_interfaces","wan_interfaces","extra_lan_networks","raw_days","hourly_days","daily_days","max_db_mb"];
+$want = ["enable","listen_port","lan_interfaces","wan_interfaces","extra_lan_networks","raw_days","hourly_days","daily_days","max_db_mb","telegram_chat_ids","telegram_user_ids","telegram_bot_token","telegram_remove_token"];
 if ($names !== $want) { echo "FIELDS differ: ".implode(",",$names)."\n"; exit(1); }
 echo "ok fields: ".implode(",", $names)."\n";
 $st = $x->query("/packagegui/service/custom_php_service_status_command")->item(0)->textContent;
@@ -70,7 +70,7 @@ if ! diff "$T/plist.sorted" "$T/disk.files" >/dev/null; then echo "plist and pac
 echo "ok ($(wc -l < "$T/plist.sorted") files)"
 
 rc=0
-for t in engine storage glue intelligence reputation firewall daemon pages tools; do
+for t in engine storage glue intelligence reputation firewall daemon pages tools telegram; do
 	echo "== $t tests"
 	php -d include_path=".:$REPO/tests/php/stubs" "$REPO/tests/php/${t}_test.php" || rc=1
 done

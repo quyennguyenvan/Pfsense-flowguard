@@ -275,6 +275,8 @@ CREATE INDEX IF NOT EXISTS idx_audit_dst  ON audit_log (destination_ip, occurred
 
 Application code exposes **INSERT and SELECT only** on `audit_log` (no `UPDATE` or `DELETE` helper exists, and every entry is simultaneously written to pfSense `logger()`).
 
+Phase 11 (ADR-027, v0.5.0) reuses `security_alerts` for `inbound_burst`, `inbound_host_fanout`, and `inbound_port_sweep` (`source_ip` = the public address) and reuses `audit_log` with actor `telegram:<chat id>`. It adds no second block table. The `getUpdates` offset, pending confirmation and sent alert ids live in `system_health` component `telegram` (`metrics_json`). That row must not store the bot token. The token stays in `/usr/local/etc/flowguard/telegram.token`.
+
 ### 4.10 `system_health`
 
 ```sql

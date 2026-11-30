@@ -1,6 +1,6 @@
 # FlowGuard — Development Status
 
-Maintained per master prompt Rule 9. Last updated: **2026-11-28 (Revision 2.4 — v0.4.1: display times follow the firewall's timezone, version bump; the features are those of v0.4.0; verification on a real pfSense is the remaining work)**.
+Maintained per master prompt Rule 9. Last updated: **2026-11-30 (v0.5.0 — Phase 11 Telegram is implemented and tested offline; staging T26 is not run)**.
 
 ## Architecture (ADR-021..023)
 softflowd (Netgate) → UDP `127.0.0.1:2055` → `flowguardd` (PHP CLI, `nice +10`, 128 MB) → SQLite WAL `/var/db/flowguard/flowguard.db` → native pfSense pages and dashboard widget. No external server.
@@ -19,8 +19,9 @@ softflowd (Netgate) → UDP `127.0.0.1:2055` → `flowguardd` (PHP CLI, `nice +1
 | 8 | Detection | Implemented, offline: `volume_spike`, `destination_fanout` | Thresholds are untuned; `scripts/staging/tune_thresholds.php` suggests values from real history; 61 daemon checks |
 | 9 | 24 h burn-in | **Tools delivered, run NOT done** | `burnin_monitor.sh` + `burnin_report.php` (85 tool checks on synthetic data). The real 24 h run on a staging pfSense is the administrator's (T24) |
 | 10 | Release | **Tooling and checklist delivered, release NOT done** | `scripts/release/build_release.sh`, `docs/RELEASE_CHECKLIST.md`; sign-off needs the staging evidence and the licence decision (TASK-P3-05) |
+| 11 | Telegram: report abnormal Internet→LAN addresses; block that address from an allowlisted chat | **Implemented offline (v0.5.0, ADR-027)** | `telegram.inc`, three inbound rules, 71 telegram checks + inbound cases in the daemon suite. Canned Bot API only. **Not run on a real pfSense (T26).** An alert still does not block; `/yes` does |
 
-Test totals (v0.4.1): engine 272, storage 107, glue 91, intelligence 99, reputation 125, firewall 187, daemon 61, pages 382, tools 85, live daemon 15 (1424 checks, PHP 8.3). Run: `scripts/pkg_test.sh`. The tests were also mutation-checked once (disabling the public-address safeguard makes them fail).
+Test totals (v0.5.0): engine 272, storage 107, glue 92, intelligence 99, reputation 125, firewall 187, daemon 73, pages 382, tools 85, telegram 71, live daemon 15 (1508 checks, PHP 8.3). Run: `scripts/pkg_test.sh`. The tests were also mutation-checked once (disabling the public-address safeguard makes them fail).
 
 ## Bugs found by the tests this round (fixed)
 - (v0.4.0) Tests of the new pages flagged an over-strict assertion only (a preview leaves the config unchanged; the alias exists but is empty): the test was wrong, not the code. Other fixes while building v0.4.0: a remote text cleaner glued words together when removing control characters; a corrupt GeoIP file raised a PHP warning instead of a clean error; `resolver.inc`'s existing `proc_open` use had to be added to the static allowlist (array form, asserted). An upgrade test from a 0.3.0-shaped database (blocks kept, schema 3) was added.

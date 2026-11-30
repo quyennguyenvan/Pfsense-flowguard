@@ -5,7 +5,7 @@ native pfSense package. Netgate's `softflowd` exports flows to the local collect
 stores conversations in a SQLite database on the box and shows them in the pfSense web interface.
 There is no external server.
 
-> **Status: pre-release (v0.4.1).** The logic is covered by about 1,400 automated offline checks
+> **Status: pre-release (v0.5.0).** The logic is covered by about 1,500 automated offline checks
 > (PHP 8.3, no network). The package has been installed on a pfSense CE 2.9.2 firewall by its
 > maintainer. The full on-device test matrix in [docs/STAGING_PFSENSE.md](docs/STAGING_PFSENSE.md) and the
 > 24-hour burn-in in [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) are not yet complete.
@@ -24,10 +24,19 @@ There is no external server.
 - Optional blocking of single public addresses or networks, with temporary durations, an impact preview,
   an audit log and Emergency Disable.
 
+## Telegram (v0.5.0, opt-in)
+
+- Report a public address that sends abnormal traffic from the Internet into the LAN
+  (large inbound volume, many LAN hosts, or many destination ports). The message states that nothing was blocked.
+- From an allowlisted private chat, block that one address after `/yes`. The default block lasts 24 hours
+  and uses the same firewall path as the Block button. Alerts never block by themselves.
+- The bot token is a root-only file, not part of the firewall configuration. Turn it on under
+  *Services > FlowGuard > Settings*. It has not been tried on a real pfSense yet (staging T26).
+
 ## What it never does
 
 - It does not change NAT, DHCP, DNS, gateways, or the softflowd configuration.
-- It does not block anything on its own. A block happens only when an administrator presses Block.
+- It does not block anything on its own. A block happens only when an administrator presses Block, or confirms `/yes` in an allowlisted Telegram chat.
 - It does not send flow data anywhere. Look-ups send only the single public address being checked.
 
 ## Requirements

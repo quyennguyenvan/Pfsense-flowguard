@@ -45,7 +45,7 @@ $rows = $store->alerts($filter, 200);
 <div class="panel panel-default">
 	<div class="panel-heading"><h2 class="panel-title"><?=gettext('Alerts')?></h2></div>
 	<div class="panel-body">
-		<p class="text-muted"><?=gettext('Alerts compare a host with its own recent history. They are signals to investigate, not proof of anything, and FlowGuard never blocks anything because of them.')?></p>
+		<p class="text-muted"><?=gettext('Alerts are signals to investigate, not proof of anything, and FlowGuard never blocks anything because of them. Inbound rules name the public address that sent traffic into the LAN.')?></p>
 		<p>
 			<a href="?status=open" class="btn btn-xs btn-default"><?=gettext('Open')?></a>
 			<a href="?status=acknowledged" class="btn btn-xs btn-default"><?=gettext('Acknowledged')?></a>

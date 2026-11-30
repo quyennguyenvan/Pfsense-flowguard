@@ -131,6 +131,34 @@
 			<default_value>500</default_value>
 			<required/>
 		</field>
+		<field>
+			<name>Telegram</name>
+			<type>listtopic</type>
+		</field>
+		<field>
+			<fielddescr>Telegram chat ids</fielddescr>
+			<fieldname>telegram_chat_ids</fieldname>
+			<description>Optional. Private chat ids that may receive inbound alerts and send /block, /yes and /unblock. Up to 5 positive numbers, separated by spaces or commas. Leave empty to keep Telegram off. Group chats are refused.</description>
+			<type>input</type>
+		</field>
+		<field>
+			<fielddescr>Telegram user ids</fielddescr>
+			<fieldname>telegram_user_ids</fieldname>
+			<description>Optional. If set, only these Telegram users (up to 10 positive numbers) may send commands in an allowlisted chat. Leave empty to allow anyone in that private chat.</description>
+			<type>input</type>
+		</field>
+		<field>
+			<fielddescr>Telegram bot token</fielddescr>
+			<fieldname>telegram_bot_token</fieldname>
+			<description>Paste the token from BotFather to store it. It is written to a root-only file and this box is cleared; it is not saved in the firewall configuration. Leave blank to keep the token already stored. The collector long-polls api.telegram.org and opens no listening port. An alert never blocks by itself: /block asks for /yes, and the default block lasts 24 hours.</description>
+			<type>input</type>
+		</field>
+		<field>
+			<fielddescr>Remove Telegram bot token</fielddescr>
+			<fieldname>telegram_remove_token</fieldname>
+			<description>Delete the stored bot token. Chat ids are kept, but Telegram stays off until a token is stored again.</description>
+			<type>checkbox</type>
+		</field>
 	</fields>
 	<custom_php_install_command>
 		flowguard_install();

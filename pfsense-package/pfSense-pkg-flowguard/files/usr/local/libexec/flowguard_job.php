@@ -10,6 +10,8 @@
  *                                   (started by the "Update GeoIP database" button)
  *   php flowguard_job.php expire    lift temporary blocks whose time is up
  *                                   (started by flowguardd)
+ *   php flowguard_job.php telegram  report inbound alerts and apply a confirmed
+ *                                   block or unblock (started by flowguardd)
  *
  * Exit status: 0 done, 1 failed, 2 bad usage, 5 already running.
  * Firewall changes happen only through /usr/local/pkg/flowguard/blocklist.inc.
@@ -56,5 +58,42 @@ if ($job === 'expire') {
 	}
 }
 
-fwrite(STDERR, "usage: flowguard_job.php geoip|expire\n");
+if ($job === 'telegram') {
+	require_once('/usr/local/pkg/flowguard.inc');
+	require_once('/usr/local/pkg/flowguard/telegram.inc');
+	require_once('/usr/local/pkg/flowguard/blocklist.inc');
+	try {
+		$raw = @file_get_contents(FLOWGUARD_RUNTIME_FILE);
+		$cfg = json_decode((string)$raw, true);
+		$chats = (is_array($cfg) && isset($cfg['telegram_chat_ids']) && is_array($cfg['telegram_chat_ids'])) ? $cfg['telegram_chat_ids'] : array();
+		$users = (is_array($cfg) && isset($cfg['telegram_user_ids']) && is_array($cfg['telegram_user_ids'])) ? $cfg['telegram_user_ids'] : array();
+		if (!$chats) {
+			exit(0);
+		}
+		$store = FlowGuardStore::openShortWriter(FLOWGUARD_DB_FILE);
+		if ($store === null) {
+			fwrite(STDERR, "FlowGuard telegram helper: database busy\n");
+			exit(1);
+		}
+		$bl = new FlowGuardBlocklist(flowguard_blocklist_env());
+		$tg = new FlowGuardTelegram(function ($method, array $payload) {
+			return FlowGuardTelegram::phpCallFromFile($method, $payload, FLOWGUARD_TELEGRAM_TOKEN_FILE);
+		}, array('FlowGuardRdap', 'phpResolve'), FLOWGUARD_TELEGRAM_TOKEN_FILE);
+		$blocker = function (array $actor, $action, $ip, $expires, $nowMs) use ($bl, $store) {
+			if ($action === 'unblock') {
+				return $bl->unblock($store, array($ip), $actor, $nowMs, 'Unblocked from Telegram');
+			}
+			return $bl->block($store, array($ip), 'Blocked from Telegram', $actor, $nowMs, $expires);
+		};
+		$res = $tg->run($store, $chats, $users, (int)(microtime(true) * 1000), $blocker);
+		$store->close();
+		fwrite(STDERR, 'FlowGuard telegram: ' . $res['detail'] . "\n");
+		exit(0);
+	} catch (Throwable $t) {
+		fwrite(STDERR, "FlowGuard telegram helper failed\n");
+		exit(1);
+	}
+}
+
+fwrite(STDERR, "usage: flowguard_job.php geoip|expire|telegram\n");
 exit(2);

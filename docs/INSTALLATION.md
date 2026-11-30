@@ -112,7 +112,9 @@ grep -n -i flowguard /conf/config.xml          # settings only, no secrets
 | Intelligence | *(administrators only)* GeoIP database status and **Update GeoIP database**; AbuseIPDB key (**Save key** / **Delete key**) and today's local request counter; **Download a copy of the database** |
 | Settings | enable, port, interfaces, extra LAN networks, retention, size cap |
 
-Still not implemented: automatic (scheduled) GeoIP updates or reputation checks (deliberately: everything is on-demand), a "simulation mode" for blocks, per-user block quotas. The thresholds of the two alert rules are constants (`detection.inc`), not a form; `scripts/staging/tune_thresholds.php` suggests values from your own traffic.
+Still not implemented: automatic (scheduled) GeoIP updates or reputation checks (deliberately: everything is on-demand), a "simulation mode" for blocks, per-user block quotas. The alert thresholds are constants (`detection.inc`), not a form; `scripts/staging/tune_thresholds.php` suggests values from your own traffic for the two LAN-host rules.
+
+**v0.5.0** adds Telegram (opt-in, *Services > FlowGuard > Settings*). Three new alerts name a public address that sent a lot of traffic into the LAN, touched many LAN hosts, or hit many LAN ports. If you store a bot token and a private chat id, that chat is told. `/block` does nothing until `/yes`. The token is not kept in the configuration. This has not been tried on a real pfSense (staging T26).
 
 ## 4b. GeoIP (DB-IP Lite) and reputation (AbuseIPDB) — Services > FlowGuard > Intelligence
 

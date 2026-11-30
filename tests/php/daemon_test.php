@@ -217,6 +217,53 @@ try {
 }
 t_ok($threw, 'unknown alert status refused');
 
+/* ---- inbound rules (Phase 11): a public address sending traffic into the LAN ---------------- */
+function inbound_row($src, $dst, $hour, $recv, $sport, $dir, $tag) {
+	return array('event_id' => FlowGuardUuid::v5($tag), 'flow_start_ms' => $hour * 1000 + 1500,
+	    'flow_end_ms' => $hour * 1000 + 2500, 'exporter_id' => 'pfsense', 'interface' => 'LAN', 'role' => 'lan',
+	    'source_ip' => $src, 'source_port' => $sport, 'destination_ip' => $dst, 'destination_port' => 443,
+	    'protocol' => 6, 'direction' => $dir, 'pairing_status' => 'paired',
+	    'bytes_sent' => 0, 'bytes_received' => $recv, 'packets_sent' => 0, 'packets_received' => 1,
+	    'tcp_flags' => 0, 'time_approx' => false, 'application_protocol' => 'Unknown');
+}
+$ds->insertRows(array(inbound_row('192.168.10.20', '9.9.9.9', $lastHour, 100 * 1048576, 40000, 'outbound', 'burst')), $nowMs);
+$fan = array();
+for ($i = 1; $i <= 20; $i++) {
+	$fan[] = inbound_row('192.168.10.' . (30 + $i), '9.9.9.10', $lastHour, 1000, 41000, 'outbound', "fan$i");
+}
+$ds->insertRows($fan, $nowMs);
+$sweep = array();
+for ($p = 1; $p <= 30; $p++) {
+	$sweep[] = inbound_row('192.168.10.80', '9.9.9.11', $lastHour, 100, $p, 'inbound', "sweep$p");
+}
+$ds->insertRows($sweep, $nowMs);
+$ds->insertRows(array(inbound_row('192.168.10.21', '10.9.9.9', $lastHour, 100 * 1048576, 40001, 'outbound', 'priv')), $nowMs);
+$ds->insertRows(array(inbound_row('192.168.10.22', '203.0.113.50', $lastHour, 100 * 1048576, 40002, 'outbound', 'doc')), $nowMs);
+t_eq(FlowGuardDetect::run($ds, $nowMs), 3, 'three inbound alerts: burst, fan-out, port sweep');
+$in = array();
+foreach ($ds->alerts(null, 20) as $a) {
+	if (in_array($a['rule_name'], FlowGuardDetect::inboundRuleNames(), true)) {
+		$in[$a['rule_name']] = $a;
+	}
+}
+t_eq($in['inbound_burst']['source_ip'], '9.9.9.9', 'burst names the public address');
+t_eq($in['inbound_burst']['severity'], 'high', '100 MiB is high (double the 50 MiB floor)');
+t_ok(strpos($in['inbound_burst']['recommended_steps'], 'Nothing was blocked') !== false, 'an inbound alert says nothing was blocked');
+t_eq(json_decode($in['inbound_burst']['evidence_json'], true)['top_ports'], array(443), 'burst records the remote port');
+t_eq($in['inbound_host_fanout']['source_ip'], '9.9.9.10', 'fan-out names the public address');
+t_eq($in['inbound_host_fanout']['severity'], 'medium', '20 LAN hosts is medium');
+t_eq($in['inbound_port_sweep']['source_ip'], '9.9.9.11', 'a port sweep names the public address');
+t_eq(json_decode($in['inbound_port_sweep']['evidence_json'], true)['ports'], 30, 'thirty LAN ports were counted');
+t_ok(!isset($in['10.9.9.9']) && $in['inbound_burst']['source_ip'] !== '10.9.9.9', 'a private address is not an inbound alert');
+$pub = array();
+foreach ($in as $a) {
+	$pub[] = $a['source_ip'];
+}
+t_ok(!in_array('203.0.113.50', $pub, true) && !in_array('10.9.9.9', $pub, true), 'documentation and private addresses are not reported');
+$later = $lastHour + 3 * 3600;
+$ds->insertRows(array(inbound_row('192.168.10.20', '9.9.9.9', $later, 100 * 1048576, 40010, 'outbound', 'burst2')), $nowMs);
+t_eq(FlowGuardDetect::run($ds, ($now + 3 * 3600) * 1000), 0, 'the same address is not reported again within 6 hours');
+
 /* ---- temporary blocks: the daemon only asks for the helper to be started -------------------------------------------------- */
 $es = FlowGuardStore::openWriter("$tmp/exp/flowguard.db");
 $calls = array();

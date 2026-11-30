@@ -18,7 +18,7 @@ require_once('/usr/local/pkg/flowguard/geoip.inc');
 final class FlowGuardJobs {
 	/** Known jobs: name => true. A job name is never taken from a request except through this list. */
 	public static function known($name) {
-		return $name === 'geoip' || $name === 'expire';
+		return $name === 'geoip' || $name === 'expire' || $name === 'telegram';
 	}
 
 	private static function file($name, $ext) {

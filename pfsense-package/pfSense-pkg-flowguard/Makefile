@@ -8,7 +8,7 @@
 # License: Apache-2.0 (see LICENSE).
 
 PORTNAME=	pfSense-pkg-flowguard
-PORTVERSION=	0.4.1
+PORTVERSION=	0.5.0
 CATEGORIES=	net-mgmt
 MASTER_SITES=	# empty
 DISTFILES=	# empty
@@ -53,6 +53,7 @@ do-install:
 	${INSTALL_DATA} ${FILESDIR}${PREFIX}/pkg/flowguard/resolver.inc ${STAGEDIR}${PREFIX}/pkg/flowguard
 	${INSTALL_DATA} ${FILESDIR}${PREFIX}/pkg/flowguard/settings.inc ${STAGEDIR}${PREFIX}/pkg/flowguard
 	${INSTALL_DATA} ${FILESDIR}${PREFIX}/pkg/flowguard/storage.inc ${STAGEDIR}${PREFIX}/pkg/flowguard
+	${INSTALL_DATA} ${FILESDIR}${PREFIX}/pkg/flowguard/telegram.inc ${STAGEDIR}${PREFIX}/pkg/flowguard
 	${INSTALL_DATA} ${FILESDIR}${PREFIX}/pkg/flowguard/ui.inc ${STAGEDIR}${PREFIX}/pkg/flowguard
 	${INSTALL_DATA} ${FILESDIR}${PREFIX}/www/packages/flowguard/alerts.php ${STAGEDIR}${PREFIX}/www/packages/flowguard
 	${INSTALL_DATA} ${FILESDIR}${PREFIX}/www/packages/flowguard/audit.php ${STAGEDIR}${PREFIX}/www/packages/flowguard

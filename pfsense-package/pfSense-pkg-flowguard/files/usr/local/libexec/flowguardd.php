@@ -11,10 +11,12 @@
  *
  *   php flowguardd.php [--config=/usr/local/etc/flowguard/runtime.json]
  *
- * It never touches the pfSense configuration, the packet filter, or any
- * firewall rule. The only things it writes are the SQLite database under
- * /var/db/flowguard and log lines. (When a temporary block has expired it starts
- * /usr/local/libexec/flowguard_job.php expire, a separate process, to lift it.)
+ * It never touches the pfSense configuration or the packet filter itself.
+ * The only things it writes are the SQLite database under /var/db/flowguard
+ * and log lines. Two separate helpers may be started, each with a fixed
+ * argument list and no shell: flowguard_job.php expire (lift a temporary
+ * block) and flowguard_job.php telegram (report an inbound alert and apply
+ * a block only after /yes).
  *
  * Signals: TERM/INT stop cleanly (flush everything), HUP reload the runtime
  * configuration. Without the pcntl extension signals are not handled
@@ -136,6 +138,37 @@ function fgd_expiry_hook($expired) {
 	}
 }
 
+/**
+ * Telegram: start the helper when at least one chat id is configured. The helper
+ * reads the token file itself. This process does not see the token. No shell.
+ */
+function fgd_telegram_hook($enabled) {
+	static $proc = null;
+	static $started = 0.0;
+	if (is_resource($proc)) {
+		$st = proc_get_status($proc);
+		if ($st['running']) {
+			return;
+		}
+		if ($st['exitcode'] > 0) {
+			fgd_log('telegram helper exited with status ' . $st['exitcode']);
+		}
+		proc_close($proc);
+		$proc = null;
+	}
+	if (!$enabled || microtime(true) - $started < 30.0 || !is_file(FLOWGUARD_JOB_SCRIPT)) {
+		return;
+	}
+	$started = microtime(true);
+	$spec = array(0 => array('file', '/dev/null', 'r'), 1 => array('file', '/dev/null', 'w'), 2 => STDERR);
+	$p = @proc_open(array(FLOWGUARD_PHP_CLI, '-f', FLOWGUARD_JOB_SCRIPT, '--', 'telegram'), $spec, $pipes);
+	if (is_resource($p)) {
+		$proc = $p;
+	} else {
+		fgd_log('cannot start the telegram helper');
+	}
+}
+
 $daemon = new FlowGuardDaemon($cfg, $store, microtime(true));
 $daemon->setExpiryHook('fgd_expiry_hook');
 fgd_log('started; listening on ' . FLOWGUARD_LISTEN_HOST . ':' . $cfg['listen_port'] .
@@ -161,6 +194,7 @@ while (!$stop) {
 	if ($now - $lastTick >= 1.0) {
 		$lastTick = $now;
 		$daemon->tick($now);
+		fgd_telegram_hook(!empty($cfg['telegram_chat_ids']));
 		if (memory_get_usage(true) > 100 * 1048576) {
 			gc_collect_cycles();
 			if (memory_get_usage(true) > 100 * 1048576) {
